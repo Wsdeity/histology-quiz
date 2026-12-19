@@ -1,2 +1,1100 @@
-<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>组胚随机刷题</title><style>*{box-sizing:border-box}body{margin:0;background:#f3f5f8;color:#202733;font:16px/1.7 system-ui,sans-serif}main{max-width:760px;margin:auto;padding:24px 16px}h1{font-size:26px;margin:0}header{margin-bottom:20px}.muted{color:#637083;font-size:14px}.card{background:white;border:1px solid #dce2ea;border-radius:18px;padding:24px;box-shadow:0 8px 30px #182a4010}h2{font-size:21px;white-space:pre-wrap;overflow-wrap:anywhere}button,textarea,select{font:inherit}button{border:0;border-radius:10px;padding:11px 18px;cursor:pointer;background:#2456a6;color:white}button:disabled{opacity:.4;cursor:default}.secondary{background:#e8edf5;color:#24466e}.row{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}textarea{width:100%;min-height:120px;padding:12px;border:1px solid #aebccc;border-radius:10px;resize:vertical}label.opt{display:flex;align-items:center;gap:12px;padding:12px;margin:8px 0;border:1px solid #dce2ea;border-radius:10px;cursor:pointer}label.opt:has(input:checked){background:#eaf1ff;border-color:#2456a6}input{accent-color:#2456a6}#feedback{white-space:pre-wrap;background:#eef5f0;padding:16px;border-radius:10px;margin-top:18px;overflow-wrap:anywhere}#tag{color:#2456a6;font-weight:600}details{margin-top:22px}input[type=file]{max-width:100%}</style><main><header><h1>组胚 · 随机刷题</h1><div class="muted" id="stats"></div><div class="muted">全题库等概率独立抽题，允许重复，不按章节或题型排序。</div></header><section class="card"><div id="tag"></div><h2 id="question"></h2><div id="inputs"></div><div class="row"><button id="submit">确认答案</button><button id="next" class="secondary" disabled>下一题 →</button></div><div id="feedback" hidden aria-live="polite"></div></section><details><summary>题库管理</summary><p class="muted">可导入新增 JSON 题库，自动合并并去重。导入的题目与原题等概率抽取。新增题目保存在当前浏览器（若浏览器允许本地存储）。</p><input id="import" type="file" accept=".json,application/json"><button class="secondary" id="export">导出完整题库</button><p id="status" class="muted"></p></details></main><script>
-const base=[{"id": 1, "chapter": "上皮组织", "type": "英译汉", "question": "histology", "answer": "组织学", "options": null}, {"id": 2, "chapter": "上皮组织", "type": "英译汉", "question": "acidophilia", "answer": "嗜酸性", "options": null}, {"id": 3, "chapter": "上皮组织", "type": "英译汉", "question": "basophilia", "answer": "嗜碱性", "options": null}, {"id": 4, "chapter": "上皮组织", "type": "英译汉", "question": "epithelial tissue", "answer": "上皮组织", "options": null}, {"id": 5, "chapter": "上皮组织", "type": "英译汉", "question": "polarity", "answer": "极性", "options": null}, {"id": 6, "chapter": "上皮组织", "type": "英译汉", "question": "simple squamous epithelium", "answer": "单层扁平上皮", "options": null}, {"id": 7, "chapter": "上皮组织", "type": "英译汉", "question": "simple cuboidal epithelium", "answer": "单层立方上皮", "options": null}, {"id": 8, "chapter": "上皮组织", "type": "英译汉", "question": "simple columnar epithelium", "answer": "单层柱状上皮", "options": null}, {"id": 9, "chapter": "上皮组织", "type": "英译汉", "question": "pseudostratified ciliated columnar epithelium", "answer": "假复层纤毛柱状上皮", "options": null}, {"id": 10, "chapter": "上皮组织", "type": "英译汉", "question": "stratified squamous epithelium", "answer": "复层扁平上皮", "options": null}, {"id": 11, "chapter": "上皮组织", "type": "英译汉", "question": "transitional epithelium", "answer": "变移上皮", "options": null}, {"id": 12, "chapter": "上皮组织", "type": "英译汉", "question": "microvillus", "answer": "微绒毛", "options": null}, {"id": 13, "chapter": "上皮组织", "type": "英译汉", "question": "cilium", "answer": "纤毛", "options": null}, {"id": 14, "chapter": "上皮组织", "type": "英译汉", "question": "junctional complex", "answer": "连接复合体", "options": null}, {"id": 15, "chapter": "上皮组织", "type": "英译汉", "question": "basement membrane", "answer": "基膜", "options": null}, {"id": 16, "chapter": "上皮组织", "type": "填空题", "question": "上皮组织的主要特点是细胞排列____，细胞外基质____。", "answer": "紧密；很少", "options": null}, {"id": 17, "chapter": "上皮组织", "type": "填空题", "question": "上皮细胞呈现明显的____。", "answer": "极性", "options": null}, {"id": 18, "chapter": "上皮组织", "type": "填空题", "question": "衬贴在____腔面的单层扁平上皮，称为内皮。", "answer": "心脏、血管和淋巴管", "options": null}, {"id": 19, "chapter": "上皮组织", "type": "填空题", "question": "单层柱状上皮是由一层____细胞组成；有些部位的单层柱状上皮中还有许多散在的有分泌功能的____细胞；有些部位的单层柱状上皮的细胞游离面具有____或____。", "answer": "棱柱状；杯状；微绒毛；纤毛", "options": null}, {"id": 20, "chapter": "上皮组织", "type": "填空题", "question": "复层扁平上皮根据其浅层细胞是否角化，可分为____和____两类。", "answer": "角化的复层扁平上皮；未角化的复层扁平上皮", "options": null}, {"id": 21, "chapter": "上皮组织", "type": "填空题", "question": "电镜观察上皮细胞的游离面，常可见有____和____两种特殊结构。", "answer": "微绒毛；纤毛", "options": null}, {"id": 22, "chapter": "上皮组织", "type": "填空题", "question": "电镜观察上皮细胞的侧面可见____、____、____和____四种细胞连接；两个或两个以上的连接紧邻存在，即可称____。", "answer": "紧密连接；中间连接；桥粒；缝隙连接；连接复合体", "options": null}, {"id": 23, "chapter": "上皮组织", "type": "填空题", "question": "电镜观察上皮细胞的基底面可见____、____和____。", "answer": "基膜；质膜内褶；半桥粒", "options": null}, {"id": 24, "chapter": "上皮组织", "type": "填空题", "question": "上皮细胞基底面与结缔组织之间共同形成的薄膜，称____，电镜下可分为____和____两部分。", "answer": "基膜；基板；网板", "options": null}, {"id": 25, "chapter": "上皮组织", "type": "填空题", "question": "紧密连接的主要作用是封闭____，阻止____进入组织。", "answer": "细胞间隙；大分子物质", "options": null}, {"id": 26, "chapter": "上皮组织", "type": "填空题", "question": "外分泌腺一般都由____和____两部分组成。", "answer": "分泌部；导管", "options": null}, {"id": 27, "chapter": "上皮组织", "type": "A型题（单选）", "question": "变移上皮分布于", "answer": "C", "options": ["气管", "食管", "膀胱", "结肠", "空肠"]}, {"id": 28, "chapter": "上皮组织", "type": "A型题（单选）", "question": "杯状细胞常见于", "answer": "B", "options": ["单层扁平上皮", "单层柱状上皮", "复层扁平上皮", "单层立方上皮", "变移上皮"]}, {"id": 29, "chapter": "上皮组织", "type": "A型题（单选）", "question": "内皮衬贴于", "answer": "D", "options": ["气管", "食管", "膀胱", "血管", "肾小管"]}, {"id": 30, "chapter": "上皮组织", "type": "A型题（单选）", "question": "纤毛的内部有", "answer": "B", "options": ["微丝", "微管", "中间丝", "张力丝", "角蛋白丝"]}, {"id": 31, "chapter": "上皮组织", "type": "A型题（单选）", "question": "具有屏障作用的细胞连接是", "answer": "D", "options": ["桥粒", "缝隙连接", "中间连接", "紧密连接", "通讯连接"]}, {"id": 32, "chapter": "上皮组织", "type": "A型题（单选）", "question": "下列哪项不是细胞侧面的细胞连接", "answer": "B", "options": ["桥粒", "半桥粒", "中间连接", "紧密连接", "缝隙连接"]}, {"id": 33, "chapter": "上皮组织", "type": "A型题（单选）", "question": "下列哪项细胞连接又称为通讯连接", "answer": "B", "options": ["桥粒", "缝隙连接", "中间连接", "紧密连接", "半桥粒"]}, {"id": 34, "chapter": "上皮组织", "type": "A型题（单选）", "question": "腺是", "answer": "C", "options": ["以腺细胞为主要成分的腺上皮", "有大量分泌细胞的上皮", "以腺上皮为主要成分的器官", "以分泌功能为主的上皮", "由分泌部和导管部组成"]}, {"id": 35, "chapter": "上皮组织", "type": "A型题（单选）", "question": "复层扁平上皮可见于", "answer": "B", "options": ["腹膜", "食管", "胃", "气管", "小肠"]}, {"id": 36, "chapter": "上皮组织", "type": "A型题（单选）", "question": "上皮细胞的侧面可见", "answer": "A", "options": ["桥粒", "半桥粒", "质膜内褶", "基膜", "微绒毛"]}, {"id": 37, "chapter": "上皮组织", "type": "A型题（单选）", "question": "上皮组织的特点不包括", "answer": "E", "options": ["细胞排列紧密", "细胞有极性", "细胞外基质少", "上皮组织内大都无血管", "上皮组织内大都有血管"]}, {"id": 38, "chapter": "上皮组织", "type": "B型题（配伍）", "question": "分布于排尿管道", "answer": "B", "options": ["未角化复层扁平上皮", "变移上皮", "间皮", "假复层纤毛柱状上皮", "内皮"]}, {"id": 39, "chapter": "上皮组织", "type": "B型题（配伍）", "question": "分布于呼吸管道", "answer": "D", "options": ["未角化复层扁平上皮", "变移上皮", "间皮", "假复层纤毛柱状上皮", "内皮"]}, {"id": 40, "chapter": "上皮组织", "type": "B型题（配伍）", "question": "分布于口腔、食管", "answer": "A", "options": ["未角化复层扁平上皮", "变移上皮", "间皮", "假复层纤毛柱状上皮", "内皮"]}, {"id": 41, "chapter": "上皮组织", "type": "B型题（配伍）", "question": "分布于心、血管、淋巴管的内表面", "answer": "E", "options": ["未角化复层扁平上皮", "变移上皮", "间皮", "假复层纤毛柱状上皮", "内皮"]}, {"id": 42, "chapter": "上皮组织", "type": "B型题（配伍）", "question": "分布于心包膜、胸膜和腹膜", "answer": "C", "options": ["未角化复层扁平上皮", "变移上皮", "间皮", "假复层纤毛柱状上皮", "内皮"]}, {"id": 43, "chapter": "上皮组织", "type": "X型题（多选）", "question": "下列哪些是上皮组织的基本特点", "answer": "ABD", "options": ["细胞排列紧密", "细胞有明显的极性", "有丰富的毛细血管", "细胞形状比较规则"]}, {"id": 44, "chapter": "上皮组织", "type": "X型题（多选）", "question": "单层扁平上皮分布于", "answer": "BC", "options": ["消化道内表面", "心血管内表面", "肺泡表面", "呼吸道表面"]}, {"id": 45, "chapter": "上皮组织", "type": "X型题（多选）", "question": "下列哪些细胞是假复层纤毛柱状上皮的组成成分", "answer": "ABCD", "options": ["柱状细胞", "杯状细胞", "锥形细胞", "梭形细胞"]}, {"id": 46, "chapter": "上皮组织", "type": "X型题（多选）", "question": "肠道的单层柱状上皮中可见", "answer": "ABC", "options": ["柱状细胞", "杯状细胞", "纹状缘", "纤毛"]}, {"id": 47, "chapter": "上皮组织", "type": "X型题（多选）", "question": "上皮组织侧面的特化结构包括", "answer": "ABC", "options": ["紧密连接", "中间连接", "桥粒", "微绒毛"]}, {"id": 48, "chapter": "上皮组织", "type": "名词解释", "question": "内皮", "answer": "衬在心脏、血管和淋巴管腔面的单层扁平上皮称内皮。", "options": null}, {"id": 49, "chapter": "上皮组织", "type": "名词解释", "question": "间皮", "answer": "覆盖在胸膜、腹膜和心包膜表面的单层扁平上皮称间皮。", "options": null}, {"id": 50, "chapter": "上皮组织", "type": "名词解释", "question": "微绒毛", "answer": "上皮细胞游离面细胞膜和细胞质伸出的微细指状突起，其内含微丝。其功能是扩大细胞游离面的表面积，有利于吸收。", "options": null}, {"id": 51, "chapter": "上皮组织", "type": "名词解释", "question": "纤毛", "answer": "上皮细胞游离面细胞膜和细胞质伸出的许多细长突起，其内有纵行微管，纤毛具有定向摆动的能力。", "options": null}, {"id": 52, "chapter": "上皮组织", "type": "名词解释", "question": "连接复合体", "answer": "紧密连接、中间连接、桥粒、缝隙连接，两种或两种以上连接同时存在时称连接复合体。", "options": null}, {"id": 53, "chapter": "上皮组织", "type": "名词解释", "question": "基膜", "answer": "基膜又称基底膜，是上皮细胞基底面与深部结缔组织间共同形成的薄膜。电镜下，基膜分为两层，靠近上皮的部分为基板，与结缔组织相接的部分为网板，二者分别由上皮细胞和结缔组织中成纤维细胞产生。基膜除有支持和连接作用外，还是半透膜，有利于上皮细胞与深部结缔组织进行物质交换。", "options": null}, {"id": 54, "chapter": "上皮组织", "type": "简答题", "question": "试述上皮组织的特点。", "answer": "①细胞多，排列紧密，形状较规则，细胞外基质少。\n②上皮细胞呈现明显的极性，朝向身体表面或有腔器官腔面的一面为游离面，与游离面相对的一面称基底面，上皮细胞之间的连接面为侧面。\n③上皮组织内一般无血管，其营养由结缔组织血管中的血液透过基膜供给。\n④上皮组织内有丰富的感觉神经末梢。", "options": null}, {"id": 55, "chapter": "上皮组织", "type": "论述题", "question": "简述被覆上皮的分类及分布。", "answer": "被覆上皮根据上皮细胞的层数，分为单层上皮和复层上皮两种。\n单层上皮：\n①单层扁平上皮：心、血管及淋巴管的腔面（内皮），胸膜、腹膜和心包膜的表面（间皮）。\n②单层立方上皮：肾小管。\n③单层柱状上皮：胃、肠黏膜。\n④假复层纤毛柱状上皮：呼吸道黏膜。\n复层上皮：\n①复层扁平上皮：角化的分布于皮肤表皮；未角化的分布于口腔、食管黏膜。\n②变移上皮：膀胱、输尿管、尿道黏膜。\n③复层柱状上皮：睑结膜、男性尿道。", "options": null}]; let bank=base.slice(), extra=[];try{extra=JSON.parse(localStorage.getItem('histology-extra-v1')||'[]')}catch(e){};const key=q=>JSON.stringify([q.chapter,q.type,q.question,q.options]);function merge(items){const seen=new Set(bank.map(key));let n=0;for(const q of items){if(!seen.has(key(q))){seen.add(key(q));bank.push(q);n++}}return n}merge(extra);let current,done=0,correct=0,judged=0,locked=false;const $=id=>document.getElementById(id);function stats(){$('stats').textContent=`题库 ${bank.length} 题 · 已答 ${done} 题 · 可自动判分 ${correct}/${judged}`};function randomIndex(n){const a=new Uint32Array(1),limit=4294967296-4294967296%n;do{crypto.getRandomValues(a)}while(a[0]>=limit);return a[0]%n}function draw(){current=bank[randomIndex(bank.length)];locked=false;$('tag').textContent=current.chapter+' / '+current.type;$('question').textContent=current.question;$('inputs').replaceChildren();$('feedback').hidden=true;$('submit').disabled=false;$('next').disabled=true;if(current.options){current.options.forEach((v,i)=>{const l=document.createElement('label');l.className='opt';const inp=document.createElement('input');inp.type=current.type.includes('多选')?'checkbox':'radio';inp.name='answer';inp.value=String.fromCharCode(65+i);l.append(inp,document.createTextNode(inp.value+'. '+v));$('inputs').append(l)})}else{const t=document.createElement('textarea');t.id='written';t.placeholder='在这里输入答案…';$('inputs').append(t)}stats()}const normalize=s=>s.normalize('NFKC').replace(/[\s、，,。；;：:]/g,'');$('submit').onclick=()=>{if(locked)return;const a=current.options?[...document.querySelectorAll('input[name=answer]:checked')].map(x=>x.value).join(''):$('written').value.trim();if(!a){$('feedback').textContent='请先输入或选择答案。';$('feedback').hidden=false;return}locked=true;done++;let result='请对照参考答案自行判断。';if(current.options||current.type==='英译汉'){judged++;const ok=normalize(a)===normalize(current.answer);if(ok)correct++;result=ok?'回答正确！':'与参考答案不一致。'}let ans=current.answer;if(current.options)ans=[...ans].map(c=>c+'. '+current.options[c.charCodeAt(0)-65]).join('；');$('feedback').textContent=result+'\n\n你的答案：'+a+'\n\n参考答案：\n'+ans;$('feedback').hidden=false;$('submit').disabled=true;$('next').disabled=false;$('inputs').querySelectorAll('input,textarea').forEach(x=>x.disabled=true);stats()};$('next').onclick=draw;$('import').onchange=async e=>{try{const items=JSON.parse(await e.target.files[0].text());if(!Array.isArray(items)||!items.every(q=>q&&typeof q.chapter==='string'&&typeof q.type==='string'&&typeof q.question==='string'&&typeof q.answer==='string'&&(!q.options||(Array.isArray(q.options)&&q.options.every(x=>typeof x==='string')))))throw Error('格式不正确');const n=merge(items);extra=bank.filter(q=>!base.some(b=>key(b)===key(q)));let msg=`新增 ${n} 题，现有 ${bank.length} 题。`;try{localStorage.setItem('histology-extra-v1',JSON.stringify(extra))}catch(e){msg+=' 浏览器无法保存，请导出完整题库。'}$('status').textContent=msg;stats()}catch(err){$('status').textContent='导入失败：'+err.message}e.target.value=''};$('export').onclick=()=>{const u=URL.createObjectURL(new Blob([JSON.stringify(bank,null,2)],{type:'application/json'}));const a=document.createElement('a');a.href=u;a.download='histology_questions.json';a.click();setTimeout(()=>URL.revokeObjectURL(u),1000)};draw();</script></html>
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>组胚随机刷题</title><style>*{box-sizing:border-box}body{margin:0;background:#f3f5f8;color:#202733;font:16px/1.7 system-ui,sans-serif}main{max-width:760px;margin:auto;padding:24px 16px}h1{font-size:26px;margin:0}header{margin-bottom:20px}.muted{color:#637083;font-size:14px}.card{background:white;border:1px solid #dce2ea;border-radius:18px;padding:24px;box-shadow:0 8px 30px #182a4010}h2{font-size:21px;white-space:pre-wrap;overflow-wrap:anywhere}button,textarea,select{font:inherit}button{border:0;border-radius:10px;padding:11px 18px;cursor:pointer;background:#2456a6;color:white}button:disabled{opacity:.4;cursor:default}.secondary{background:#e8edf5;color:#24466e}.row{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}textarea{width:100%;min-height:120px;padding:12px;border:1px solid #aebccc;border-radius:10px;resize:vertical}label.opt{display:flex;align-items:center;gap:12px;padding:12px;margin:8px 0;border:1px solid #dce2ea;border-radius:10px;cursor:pointer}label.opt:has(input:checked){background:#eaf1ff;border-color:#2456a6}input{accent-color:#2456a6}#feedback{white-space:pre-wrap;background:#eef5f0;padding:16px;border-radius:10px;margin-top:18px;overflow-wrap:anywhere}#tag{color:#2456a6;font-weight:600}details{margin-top:22px}input[type=file]{max-width:100%}
+[hidden]{display:none!important}body{background:#f4f7fc;color:#182c4c}main{padding-top:clamp(28px,8vh,90px)}header,.bar{display:flex;align-items:center;justify-content:space-between;gap:12px}header{border-bottom:1px solid #d9e1ee;padding-bottom:16px}h1{font-size:19px}#home{margin:42px 0}#home h2{font-size:29px;letter-spacing:.04em;margin:0 0 20px}.grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}.mode{text-align:left;padding:26px;background:white;border:1px solid #d9e1ee;border-radius:20px;color:#214d9c;box-shadow:0 6px 24px #20397108}.mode:hover{border-color:currentColor;transform:translateY(-2px)}.mode strong{display:block;font-size:25px;margin-top:23px}.mode small{font-size:15px;color:#526479}.mode i{display:grid;place-items:center;background:#e7efff;width:56px;height:56px;border-radius:15px;font: bold 25px Georgia}.mode:last-child{color:#106958}.mode:last-child i{background:#def4ec;font: bold 24px system-ui}.bar{margin-bottom:18px;flex-wrap:wrap}#back{font-size:14px;padding:7px 12px}#question:focus{outline:none}.word #question{text-align:center;font:600 clamp(26px,5vw,36px)/1.3 Georgia;margin:40px 0}.word #written{min-height:58px;text-align:center}.word .row{justify-content:center}#feedback{line-height:1.85}summary{cursor:pointer;color:#50627e;font-size:15px}button:focus-visible,textarea:focus-visible{outline:3px solid #78aaff}button:not(:disabled):hover{filter:brightness(.97)}@media(max-width:560px){.grid{grid-template-columns:1fr}.mode{padding:20px}.mode i{float:left;margin:6px 18px 0 0}.mode strong{margin:0;font-size:22px}.card{padding:18px}#home{margin:26px 0}#home h2{font-size:24px}h1{font-size:17px}.row button{flex:1;padding:11px 8px}}
+</style><main><header><h1>组织学与胚胎学</h1><span id="chap" class="muted"></span></header>
+<section id="home"><h2>选择练习模式</h2><div class="grid">
+<button class="mode" id="words"><i aria-hidden="true">Aa</i><strong>刷单词</strong><small id="wc"></small></button>
+<button class="mode" id="quiz"><i aria-hidden="true">✓</i><strong>刷题</strong><small id="qc"></small></button></div>
+<p class="muted">每次从所选模式的全部章节中等概率随机抽取，可能重复。</p></section>
+<div id="practice" hidden><div class="bar"><button id="back" class="secondary">切换模式</button><span class="muted" id="stats"></span></div><section class="card"><div id="tag"></div><h2 id="question" tabindex="-1"></h2><div id="inputs"></div><div class="row"><button id="submit">确认答案</button><button id="next" class="secondary" disabled>下一题</button></div><div id="feedback" hidden aria-live="polite"></div></section></div><details><summary>题库管理</summary><p class="muted">可导入新增 JSON 题库，自动合并并去重。英译汉自动归入单词库，其余归入习题库。新增题目保存在当前浏览器（若浏览器允许本地存储）。</p><input id="import" type="file" accept=".json,application/json"><button class="secondary" id="export">导出完整题库</button><p id="status" class="muted"></p></details></main><script>
+const base=[
+ {
+  "id": 1,
+  "chapter": "上皮组织",
+  "type": "英译汉",
+  "question": "histology",
+  "answer": "组织学",
+  "options": null
+ },
+ {
+  "id": 2,
+  "chapter": "上皮组织",
+  "type": "英译汉",
+  "question": "acidophilia",
+  "answer": "嗜酸性",
+  "options": null
+ },
+ {
+  "id": 3,
+  "chapter": "上皮组织",
+  "type": "英译汉",
+  "question": "basophilia",
+  "answer": "嗜碱性",
+  "options": null
+ },
+ {
+  "id": 4,
+  "chapter": "上皮组织",
+  "type": "英译汉",
+  "question": "epithelial tissue",
+  "answer": "上皮组织",
+  "options": null
+ },
+ {
+  "id": 5,
+  "chapter": "上皮组织",
+  "type": "英译汉",
+  "question": "polarity",
+  "answer": "极性",
+  "options": null
+ },
+ {
+  "id": 6,
+  "chapter": "上皮组织",
+  "type": "英译汉",
+  "question": "simple squamous epithelium",
+  "answer": "单层扁平上皮",
+  "options": null
+ },
+ {
+  "id": 7,
+  "chapter": "上皮组织",
+  "type": "英译汉",
+  "question": "simple cuboidal epithelium",
+  "answer": "单层立方上皮",
+  "options": null
+ },
+ {
+  "id": 8,
+  "chapter": "上皮组织",
+  "type": "英译汉",
+  "question": "simple columnar epithelium",
+  "answer": "单层柱状上皮",
+  "options": null
+ },
+ {
+  "id": 9,
+  "chapter": "上皮组织",
+  "type": "英译汉",
+  "question": "pseudostratified ciliated columnar epithelium",
+  "answer": "假复层纤毛柱状上皮",
+  "options": null
+ },
+ {
+  "id": 10,
+  "chapter": "上皮组织",
+  "type": "英译汉",
+  "question": "stratified squamous epithelium",
+  "answer": "复层扁平上皮",
+  "options": null
+ },
+ {
+  "id": 11,
+  "chapter": "上皮组织",
+  "type": "英译汉",
+  "question": "transitional epithelium",
+  "answer": "变移上皮",
+  "options": null
+ },
+ {
+  "id": 12,
+  "chapter": "上皮组织",
+  "type": "英译汉",
+  "question": "microvillus",
+  "answer": "微绒毛",
+  "options": null
+ },
+ {
+  "id": 13,
+  "chapter": "上皮组织",
+  "type": "英译汉",
+  "question": "cilium",
+  "answer": "纤毛",
+  "options": null
+ },
+ {
+  "id": 14,
+  "chapter": "上皮组织",
+  "type": "英译汉",
+  "question": "junctional complex",
+  "answer": "连接复合体",
+  "options": null
+ },
+ {
+  "id": 15,
+  "chapter": "上皮组织",
+  "type": "英译汉",
+  "question": "basement membrane",
+  "answer": "基膜",
+  "options": null
+ },
+ {
+  "id": 16,
+  "chapter": "上皮组织",
+  "type": "填空题",
+  "question": "上皮组织的主要特点是细胞排列____，细胞外基质____。",
+  "answer": "紧密；很少",
+  "options": null
+ },
+ {
+  "id": 17,
+  "chapter": "上皮组织",
+  "type": "填空题",
+  "question": "上皮细胞呈现明显的____。",
+  "answer": "极性",
+  "options": null
+ },
+ {
+  "id": 18,
+  "chapter": "上皮组织",
+  "type": "填空题",
+  "question": "衬贴在____腔面的单层扁平上皮，称为内皮。",
+  "answer": "心脏、血管和淋巴管",
+  "options": null
+ },
+ {
+  "id": 19,
+  "chapter": "上皮组织",
+  "type": "填空题",
+  "question": "单层柱状上皮是由一层____细胞组成；有些部位的单层柱状上皮中还有许多散在的有分泌功能的____细胞；有些部位的单层柱状上皮的细胞游离面具有____或____。",
+  "answer": "棱柱状；杯状；微绒毛；纤毛",
+  "options": null
+ },
+ {
+  "id": 20,
+  "chapter": "上皮组织",
+  "type": "填空题",
+  "question": "复层扁平上皮根据其浅层细胞是否角化，可分为____和____两类。",
+  "answer": "角化的复层扁平上皮；未角化的复层扁平上皮",
+  "options": null
+ },
+ {
+  "id": 21,
+  "chapter": "上皮组织",
+  "type": "填空题",
+  "question": "电镜观察上皮细胞的游离面，常可见有____和____两种特殊结构。",
+  "answer": "微绒毛；纤毛",
+  "options": null
+ },
+ {
+  "id": 22,
+  "chapter": "上皮组织",
+  "type": "填空题",
+  "question": "电镜观察上皮细胞的侧面可见____、____、____和____四种细胞连接；两个或两个以上的连接紧邻存在，即可称____。",
+  "answer": "紧密连接；中间连接；桥粒；缝隙连接；连接复合体",
+  "options": null
+ },
+ {
+  "id": 23,
+  "chapter": "上皮组织",
+  "type": "填空题",
+  "question": "电镜观察上皮细胞的基底面可见____、____和____。",
+  "answer": "基膜；质膜内褶；半桥粒",
+  "options": null
+ },
+ {
+  "id": 24,
+  "chapter": "上皮组织",
+  "type": "填空题",
+  "question": "上皮细胞基底面与结缔组织之间共同形成的薄膜，称____，电镜下可分为____和____两部分。",
+  "answer": "基膜；基板；网板",
+  "options": null
+ },
+ {
+  "id": 25,
+  "chapter": "上皮组织",
+  "type": "填空题",
+  "question": "紧密连接的主要作用是封闭____，阻止____进入组织。",
+  "answer": "细胞间隙；大分子物质",
+  "options": null
+ },
+ {
+  "id": 26,
+  "chapter": "上皮组织",
+  "type": "填空题",
+  "question": "外分泌腺一般都由____和____两部分组成。",
+  "answer": "分泌部；导管",
+  "options": null
+ },
+ {
+  "id": 27,
+  "chapter": "上皮组织",
+  "type": "A型题（单选）",
+  "question": "变移上皮分布于",
+  "answer": "C",
+  "options": [
+   "气管",
+   "食管",
+   "膀胱",
+   "结肠",
+   "空肠"
+  ]
+ },
+ {
+  "id": 28,
+  "chapter": "上皮组织",
+  "type": "A型题（单选）",
+  "question": "杯状细胞常见于",
+  "answer": "B",
+  "options": [
+   "单层扁平上皮",
+   "单层柱状上皮",
+   "复层扁平上皮",
+   "单层立方上皮",
+   "变移上皮"
+  ]
+ },
+ {
+  "id": 29,
+  "chapter": "上皮组织",
+  "type": "A型题（单选）",
+  "question": "内皮衬贴于",
+  "answer": "D",
+  "options": [
+   "气管",
+   "食管",
+   "膀胱",
+   "血管",
+   "肾小管"
+  ]
+ },
+ {
+  "id": 30,
+  "chapter": "上皮组织",
+  "type": "A型题（单选）",
+  "question": "纤毛的内部有",
+  "answer": "B",
+  "options": [
+   "微丝",
+   "微管",
+   "中间丝",
+   "张力丝",
+   "角蛋白丝"
+  ]
+ },
+ {
+  "id": 31,
+  "chapter": "上皮组织",
+  "type": "A型题（单选）",
+  "question": "具有屏障作用的细胞连接是",
+  "answer": "D",
+  "options": [
+   "桥粒",
+   "缝隙连接",
+   "中间连接",
+   "紧密连接",
+   "通讯连接"
+  ]
+ },
+ {
+  "id": 32,
+  "chapter": "上皮组织",
+  "type": "A型题（单选）",
+  "question": "下列哪项不是细胞侧面的细胞连接",
+  "answer": "B",
+  "options": [
+   "桥粒",
+   "半桥粒",
+   "中间连接",
+   "紧密连接",
+   "缝隙连接"
+  ]
+ },
+ {
+  "id": 33,
+  "chapter": "上皮组织",
+  "type": "A型题（单选）",
+  "question": "下列哪项细胞连接又称为通讯连接",
+  "answer": "B",
+  "options": [
+   "桥粒",
+   "缝隙连接",
+   "中间连接",
+   "紧密连接",
+   "半桥粒"
+  ]
+ },
+ {
+  "id": 34,
+  "chapter": "上皮组织",
+  "type": "A型题（单选）",
+  "question": "腺是",
+  "answer": "C",
+  "options": [
+   "以腺细胞为主要成分的腺上皮",
+   "有大量分泌细胞的上皮",
+   "以腺上皮为主要成分的器官",
+   "以分泌功能为主的上皮",
+   "由分泌部和导管部组成"
+  ]
+ },
+ {
+  "id": 35,
+  "chapter": "上皮组织",
+  "type": "A型题（单选）",
+  "question": "复层扁平上皮可见于",
+  "answer": "B",
+  "options": [
+   "腹膜",
+   "食管",
+   "胃",
+   "气管",
+   "小肠"
+  ]
+ },
+ {
+  "id": 36,
+  "chapter": "上皮组织",
+  "type": "A型题（单选）",
+  "question": "上皮细胞的侧面可见",
+  "answer": "A",
+  "options": [
+   "桥粒",
+   "半桥粒",
+   "质膜内褶",
+   "基膜",
+   "微绒毛"
+  ]
+ },
+ {
+  "id": 37,
+  "chapter": "上皮组织",
+  "type": "A型题（单选）",
+  "question": "上皮组织的特点不包括",
+  "answer": "E",
+  "options": [
+   "细胞排列紧密",
+   "细胞有极性",
+   "细胞外基质少",
+   "上皮组织内大都无血管",
+   "上皮组织内大都有血管"
+  ]
+ },
+ {
+  "id": 38,
+  "chapter": "上皮组织",
+  "type": "B型题（配伍）",
+  "question": "分布于排尿管道",
+  "answer": "B",
+  "options": [
+   "未角化复层扁平上皮",
+   "变移上皮",
+   "间皮",
+   "假复层纤毛柱状上皮",
+   "内皮"
+  ]
+ },
+ {
+  "id": 39,
+  "chapter": "上皮组织",
+  "type": "B型题（配伍）",
+  "question": "分布于呼吸管道",
+  "answer": "D",
+  "options": [
+   "未角化复层扁平上皮",
+   "变移上皮",
+   "间皮",
+   "假复层纤毛柱状上皮",
+   "内皮"
+  ]
+ },
+ {
+  "id": 40,
+  "chapter": "上皮组织",
+  "type": "B型题（配伍）",
+  "question": "分布于口腔、食管",
+  "answer": "A",
+  "options": [
+   "未角化复层扁平上皮",
+   "变移上皮",
+   "间皮",
+   "假复层纤毛柱状上皮",
+   "内皮"
+  ]
+ },
+ {
+  "id": 41,
+  "chapter": "上皮组织",
+  "type": "B型题（配伍）",
+  "question": "分布于心、血管、淋巴管的内表面",
+  "answer": "E",
+  "options": [
+   "未角化复层扁平上皮",
+   "变移上皮",
+   "间皮",
+   "假复层纤毛柱状上皮",
+   "内皮"
+  ]
+ },
+ {
+  "id": 42,
+  "chapter": "上皮组织",
+  "type": "B型题（配伍）",
+  "question": "分布于心包膜、胸膜和腹膜",
+  "answer": "C",
+  "options": [
+   "未角化复层扁平上皮",
+   "变移上皮",
+   "间皮",
+   "假复层纤毛柱状上皮",
+   "内皮"
+  ]
+ },
+ {
+  "id": 43,
+  "chapter": "上皮组织",
+  "type": "X型题（多选）",
+  "question": "下列哪些是上皮组织的基本特点",
+  "answer": "ABD",
+  "options": [
+   "细胞排列紧密",
+   "细胞有明显的极性",
+   "有丰富的毛细血管",
+   "细胞形状比较规则"
+  ]
+ },
+ {
+  "id": 44,
+  "chapter": "上皮组织",
+  "type": "X型题（多选）",
+  "question": "单层扁平上皮分布于",
+  "answer": "BC",
+  "options": [
+   "消化道内表面",
+   "心血管内表面",
+   "肺泡表面",
+   "呼吸道表面"
+  ]
+ },
+ {
+  "id": 45,
+  "chapter": "上皮组织",
+  "type": "X型题（多选）",
+  "question": "下列哪些细胞是假复层纤毛柱状上皮的组成成分",
+  "answer": "ABCD",
+  "options": [
+   "柱状细胞",
+   "杯状细胞",
+   "锥形细胞",
+   "梭形细胞"
+  ]
+ },
+ {
+  "id": 46,
+  "chapter": "上皮组织",
+  "type": "X型题（多选）",
+  "question": "肠道的单层柱状上皮中可见",
+  "answer": "ABC",
+  "options": [
+   "柱状细胞",
+   "杯状细胞",
+   "纹状缘",
+   "纤毛"
+  ]
+ },
+ {
+  "id": 47,
+  "chapter": "上皮组织",
+  "type": "X型题（多选）",
+  "question": "上皮组织侧面的特化结构包括",
+  "answer": "ABC",
+  "options": [
+   "紧密连接",
+   "中间连接",
+   "桥粒",
+   "微绒毛"
+  ]
+ },
+ {
+  "id": 48,
+  "chapter": "上皮组织",
+  "type": "名词解释",
+  "question": "内皮",
+  "answer": "衬在心脏、血管和淋巴管腔面的单层扁平上皮称内皮。",
+  "options": null
+ },
+ {
+  "id": 49,
+  "chapter": "上皮组织",
+  "type": "名词解释",
+  "question": "间皮",
+  "answer": "覆盖在胸膜、腹膜和心包膜表面的单层扁平上皮称间皮。",
+  "options": null
+ },
+ {
+  "id": 50,
+  "chapter": "上皮组织",
+  "type": "名词解释",
+  "question": "微绒毛",
+  "answer": "上皮细胞游离面细胞膜和细胞质伸出的微细指状突起，其内含微丝。其功能是扩大细胞游离面的表面积，有利于吸收。",
+  "options": null
+ },
+ {
+  "id": 51,
+  "chapter": "上皮组织",
+  "type": "名词解释",
+  "question": "纤毛",
+  "answer": "上皮细胞游离面细胞膜和细胞质伸出的许多细长突起，其内有纵行微管，纤毛具有定向摆动的能力。",
+  "options": null
+ },
+ {
+  "id": 52,
+  "chapter": "上皮组织",
+  "type": "名词解释",
+  "question": "连接复合体",
+  "answer": "紧密连接、中间连接、桥粒、缝隙连接，两种或两种以上连接同时存在时称连接复合体。",
+  "options": null
+ },
+ {
+  "id": 53,
+  "chapter": "上皮组织",
+  "type": "名词解释",
+  "question": "基膜",
+  "answer": "基膜又称基底膜，是上皮细胞基底面与深部结缔组织间共同形成的薄膜。电镜下，基膜分为两层，靠近上皮的部分为基板，与结缔组织相接的部分为网板，二者分别由上皮细胞和结缔组织中成纤维细胞产生。基膜除有支持和连接作用外，还是半透膜，有利于上皮细胞与深部结缔组织进行物质交换。",
+  "options": null
+ },
+ {
+  "id": 54,
+  "chapter": "上皮组织",
+  "type": "简答题",
+  "question": "试述上皮组织的特点。",
+  "answer": "①细胞多，排列紧密，形状较规则，细胞外基质少。\n②上皮细胞呈现明显的极性，朝向身体表面或有腔器官腔面的一面为游离面，与游离面相对的一面称基底面，上皮细胞之间的连接面为侧面。\n③上皮组织内一般无血管，其营养由结缔组织血管中的血液透过基膜供给。\n④上皮组织内有丰富的感觉神经末梢。",
+  "options": null
+ },
+ {
+  "id": 55,
+  "chapter": "上皮组织",
+  "type": "论述题",
+  "question": "简述被覆上皮的分类及分布。",
+  "answer": "被覆上皮根据上皮细胞的层数，分为单层上皮和复层上皮两种。\n单层上皮：\n①单层扁平上皮：心、血管及淋巴管的腔面（内皮），胸膜、腹膜和心包膜的表面（间皮）。\n②单层立方上皮：肾小管。\n③单层柱状上皮：胃、肠黏膜。\n④假复层纤毛柱状上皮：呼吸道黏膜。\n复层上皮：\n①复层扁平上皮：角化的分布于皮肤表皮；未角化的分布于口腔、食管黏膜。\n②变移上皮：膀胱、输尿管、尿道黏膜。\n③复层柱状上皮：睑结膜、男性尿道。",
+  "options": null
+ },
+ {
+  "id": 56,
+  "chapter": "结缔组织",
+  "type": "英译汉",
+  "question": "connective tissue",
+  "answer": "结缔组织",
+  "options": null
+ },
+ {
+  "id": 57,
+  "chapter": "结缔组织",
+  "type": "英译汉",
+  "question": "fibroblast",
+  "answer": "成纤维细胞",
+  "options": null
+ },
+ {
+  "id": 58,
+  "chapter": "结缔组织",
+  "type": "英译汉",
+  "question": "macrophage",
+  "answer": "巨噬细胞",
+  "options": null
+ },
+ {
+  "id": 59,
+  "chapter": "结缔组织",
+  "type": "英译汉",
+  "question": "plasma cell",
+  "answer": "浆细胞",
+  "options": null
+ },
+ {
+  "id": 60,
+  "chapter": "结缔组织",
+  "type": "英译汉",
+  "question": "mast cell",
+  "answer": "肥大细胞",
+  "options": null
+ },
+ {
+  "id": 61,
+  "chapter": "结缔组织",
+  "type": "英译汉",
+  "question": "fat cell",
+  "answer": "脂肪细胞",
+  "options": null
+ },
+ {
+  "id": 62,
+  "chapter": "结缔组织",
+  "type": "英译汉",
+  "question": "collagenous fiber",
+  "answer": "胶原纤维",
+  "options": null,
+  "note": "答案页印作“原纤维”，按本章正文采用“胶原纤维”。"
+ },
+ {
+  "id": 63,
+  "chapter": "结缔组织",
+  "type": "英译汉",
+  "question": "elastic fiber",
+  "answer": "弹性纤维",
+  "options": null
+ },
+ {
+  "id": 64,
+  "chapter": "结缔组织",
+  "type": "英译汉",
+  "question": "reticular fiber",
+  "answer": "网状纤维",
+  "options": null
+ },
+ {
+  "id": 65,
+  "chapter": "结缔组织",
+  "type": "英译汉",
+  "question": "adipose tissue",
+  "answer": "脂肪组织",
+  "options": null
+ },
+ {
+  "id": 66,
+  "chapter": "结缔组织",
+  "type": "填空题",
+  "question": "结缔组织起源于____。",
+  "answer": "间充质",
+  "options": null
+ },
+ {
+  "id": 67,
+  "chapter": "结缔组织",
+  "type": "填空题",
+  "question": "疏松结缔组织的细胞包括____、____、____、____、____、____和____等。",
+  "answer": "成纤维细胞；巨噬细胞；浆细胞；肥大细胞；脂肪细胞；未分化的间充质细胞；白细胞",
+  "options": null
+ },
+ {
+  "id": 68,
+  "chapter": "结缔组织",
+  "type": "填空题",
+  "question": "疏松结缔组织的纤维分为____、____和____三种。",
+  "answer": "胶原纤维；弹性纤维；网状纤维",
+  "options": null
+ },
+ {
+  "id": 69,
+  "chapter": "结缔组织",
+  "type": "填空题",
+  "question": "疏松结缔组织基质的蛋白多糖由____和____结合而成，二者构成具有许多微孔隙的结构，称为____，后者具有____作用。",
+  "answer": "蛋白质；多糖；分子筛；屏障",
+  "options": null
+ },
+ {
+  "id": 70,
+  "chapter": "结缔组织",
+  "type": "填空题",
+  "question": "巨噬细胞又称____，是血液内的____细胞穿出血管后分化而成。电镜下，细胞质内含有很多____、____、____、____和____等。",
+  "answer": "组织细胞；单核；溶酶体；吞饮小泡；吞噬体；微丝；微管",
+  "options": null
+ },
+ {
+  "id": 71,
+  "chapter": "结缔组织",
+  "type": "填空题",
+  "question": "浆细胞具有合成____即____的功能，参与____免疫应答。浆细胞来源于____。",
+  "answer": "抗体；免疫球蛋白；体液；B淋巴细胞",
+  "options": null
+ },
+ {
+  "id": 72,
+  "chapter": "结缔组织",
+  "type": "填空题",
+  "question": "在组织损伤后的修复过程中，____可转化为功能活跃的____，加速胶原纤维和基质的合成，促进伤口愈合。",
+  "answer": "纤维细胞；成纤维细胞",
+  "options": null
+ },
+ {
+  "id": 73,
+  "chapter": "结缔组织",
+  "type": "填空题",
+  "question": "肥大细胞的颗粒中含____、____和____等。",
+  "answer": "组胺；肝素；嗜酸性粒细胞趋化因子",
+  "options": null
+ },
+ {
+  "id": 74,
+  "chapter": "结缔组织",
+  "type": "填空题",
+  "question": "网状组织主要由____和____构成。网状组织不单独存在，而是构成____和____的支架。",
+  "answer": "网状细胞；网状纤维；造血组织；淋巴组织",
+  "options": null
+ },
+ {
+  "id": 75,
+  "chapter": "结缔组织",
+  "type": "填空题",
+  "question": "致密结缔组织是一种以____为主要成分的结缔组织，可分为____、____和____等类型。",
+  "answer": "纤维；规则致密结缔组织；不规则致密结缔组织；弹性组织",
+  "options": null
+ },
+ {
+  "id": 76,
+  "chapter": "结缔组织",
+  "type": "A型题（单选）",
+  "question": "与过敏反应有关的细胞是",
+  "answer": "D",
+  "options": [
+   "成纤维细胞",
+   "巨噬细胞",
+   "淋巴细胞",
+   "肥大细胞",
+   "中性粒细胞"
+  ]
+ },
+ {
+  "id": 77,
+  "chapter": "结缔组织",
+  "type": "A型题（单选）",
+  "question": "浆细胞的细胞质内含有",
+  "answer": "D",
+  "options": [
+   "大量溶酶体，吞噬体",
+   "大量滑面内质网，溶酶体",
+   "大量滑面内质网",
+   "大量粗面内质网，发达高尔基复合体",
+   "大量嗜酸性颗粒"
+  ]
+ },
+ {
+  "id": 78,
+  "chapter": "结缔组织",
+  "type": "A型题（单选）",
+  "question": "有关组织液，哪一种说法错误",
+  "answer": "B",
+  "options": [
+   "是从毛细血管动脉端渗入基质的液体",
+   "由经毛细血管动脉端回流",
+   "处于动态平衡",
+   "对组织和细胞的代谢起重要作用",
+   "组织液最终回流入血液和淋巴"
+  ]
+ },
+ {
+  "id": 79,
+  "chapter": "结缔组织",
+  "type": "A型题（单选）",
+  "question": "嗜银纤维是指",
+  "answer": "C",
+  "options": [
+   "胶原纤维",
+   "弹性纤维",
+   "网状纤维",
+   "微原纤维",
+   "肌原纤维"
+  ]
+ },
+ {
+  "id": 80,
+  "chapter": "结缔组织",
+  "type": "A型题（单选）",
+  "question": "能产生纤维和基质的细胞是",
+  "answer": "D",
+  "options": [
+   "巨噬细胞",
+   "肥大细胞",
+   "浆细胞",
+   "成纤维细胞",
+   "脂肪细胞"
+  ]
+ },
+ {
+  "id": 81,
+  "chapter": "结缔组织",
+  "type": "A型题（单选）",
+  "question": "产生抗体的细胞是",
+  "answer": "B",
+  "options": [
+   "B细胞",
+   "浆细胞",
+   "巨噬细胞",
+   "中性粒细胞",
+   "肥大细胞"
+  ]
+ },
+ {
+  "id": 82,
+  "chapter": "结缔组织",
+  "type": "A型题（单选）",
+  "question": "下列哪两种细胞参与机体免疫反应？",
+  "answer": "C",
+  "options": [
+   "成纤维细胞和纤维细胞",
+   "成纤维细胞和浆细胞",
+   "浆细胞和巨噬细胞",
+   "成纤维细胞和巨噬细胞",
+   "巨噬细胞和脂肪细胞"
+  ]
+ },
+ {
+  "id": 83,
+  "chapter": "结缔组织",
+  "type": "A型题（单选）",
+  "question": "有关肥大细胞，哪一项错误",
+  "answer": "B",
+  "options": [
+   "细胞质内充满异染性颗粒",
+   "能合成和分泌干扰素、补体等生物活性物质",
+   "颗粒内含组胺、嗜酸性粒细胞趋化因子和肝素",
+   "白三烯可使毛细血管通透性增加",
+   "多见于小血管周围，主要参与机体的过敏反应"
+  ]
+ },
+ {
+  "id": 84,
+  "chapter": "结缔组织",
+  "type": "A型题（单选）",
+  "question": "下列哪一项不是脂肪细胞的特点",
+  "answer": "C",
+  "options": [
+   "细胞核扁圆形，位于细胞一侧",
+   "体积大，呈圆形，细胞质内含大脂滴",
+   "HE 染色中细胞质呈强嗜酸性",
+   "HE 染色中，脂滴溶解呈空泡状",
+   "分布在大血管周围，是合成和贮存脂肪的细胞"
+  ]
+ },
+ {
+  "id": 85,
+  "chapter": "结缔组织",
+  "type": "A型题（单选）",
+  "question": "巨噬细胞来源于血液中的",
+  "answer": "C",
+  "options": [
+   "淋巴细胞",
+   "嗜酸性粒细胞",
+   "单核细胞",
+   "嗜碱性粒细胞",
+   "中性粒细胞"
+  ]
+ },
+ {
+  "id": 86,
+  "chapter": "结缔组织",
+  "type": "B型题（配伍）",
+  "question": "来源于 B 淋巴细胞",
+  "answer": "C",
+  "options": [
+   "肥大细胞",
+   "成纤维细胞",
+   "浆细胞",
+   "巨噬细胞",
+   "未分化的间充质细胞"
+  ]
+ },
+ {
+  "id": 87,
+  "chapter": "结缔组织",
+  "type": "B型题（配伍）",
+  "question": "细胞脱颗粒可以引起过敏反应",
+  "answer": "A",
+  "options": [
+   "肥大细胞",
+   "成纤维细胞",
+   "浆细胞",
+   "巨噬细胞",
+   "未分化的间充质细胞"
+  ]
+ },
+ {
+  "id": 88,
+  "chapter": "结缔组织",
+  "type": "B型题（配伍）",
+  "question": "能产生纤维和基质",
+  "answer": "B",
+  "options": [
+   "肥大细胞",
+   "成纤维细胞",
+   "浆细胞",
+   "巨噬细胞",
+   "未分化的间充质细胞"
+  ]
+ },
+ {
+  "id": 89,
+  "chapter": "结缔组织",
+  "type": "B型题（配伍）",
+  "question": "来源于血液的单核细胞",
+  "answer": "D",
+  "options": [
+   "肥大细胞",
+   "成纤维细胞",
+   "浆细胞",
+   "巨噬细胞",
+   "未分化的间充质细胞"
+  ]
+ },
+ {
+  "id": 90,
+  "chapter": "结缔组织",
+  "type": "B型题（配伍）",
+  "question": "可以分化为多种类型细胞",
+  "answer": "E",
+  "options": [
+   "肥大细胞",
+   "成纤维细胞",
+   "浆细胞",
+   "巨噬细胞",
+   "未分化的间充质细胞"
+  ]
+ },
+ {
+  "id": 91,
+  "chapter": "结缔组织",
+  "type": "X型题（多选）",
+  "question": "关于不规则致密结缔组织的描述，下列正确的有",
+  "answer": "ABC",
+  "options": [
+   "主要分布于真皮和许多器官的被膜内",
+   "以粗大的胶原纤维为主要成分",
+   "胶原纤维纵横交织成致密的网状结构",
+   "纤维间有大量基质和成纤维细胞"
+  ]
+ },
+ {
+  "id": 92,
+  "chapter": "结缔组织",
+  "type": "X型题（多选）",
+  "question": "关于胶原纤维的描述，下列正确的有",
+  "answer": "ACD",
+  "options": [
+   "HE 染色为粉红色",
+   "光镜下可见明显的周期性横纹",
+   "新鲜时为白色，又称白纤维",
+   "有较强韧性"
+  ]
+ },
+ {
+  "id": 93,
+  "chapter": "结缔组织",
+  "type": "X型题（多选）",
+  "question": "关于弹性纤维的描述，下列正确的有",
+  "answer": "ABD",
+  "options": [
+   "HE 染色时为浅红色",
+   "新鲜时为黄色，又称黄纤维",
+   "有周期性横纹",
+   "弹性强"
+  ]
+ },
+ {
+  "id": 94,
+  "chapter": "结缔组织",
+  "type": "X型题（多选）",
+  "question": "关于巨噬细胞的特点，下列正确的有",
+  "answer": "ABCD",
+  "options": [
+   "胞质丰富，嗜酸性",
+   "表面有许多微绒毛",
+   "胞质中有大量溶酶体",
+   "能分泌白细胞介素 1 和补体"
+  ]
+ },
+ {
+  "id": 95,
+  "chapter": "结缔组织",
+  "type": "X型题（多选）",
+  "question": "固有结缔组织包括",
+  "answer": "ACD",
+  "options": [
+   "疏松结缔组织",
+   "软骨组织和骨组织",
+   "网状组织",
+   "致密结缔组织"
+  ]
+ },
+ {
+  "id": 96,
+  "chapter": "结缔组织",
+  "type": "名词解释",
+  "question": "成纤维细胞",
+  "answer": "细胞形态不规则，体积较大，扁平多突起。胞核较大、椭圆形、着色浅，核仁明显，胞质弱嗜碱性。\n电镜下，胞质内有丰富的粗面内质网、游离核糖体及发达的高尔基复合体。\n能合成纤维和分泌基质，并具有较强的再生能力。",
+  "options": null
+ },
+ {
+  "id": 97,
+  "chapter": "结缔组织",
+  "type": "名词解释",
+  "question": "巨噬细胞",
+  "answer": "细胞呈圆形、椭圆形或不规则形，表面常伸出伪足。胞核小而圆、染色较深，胞质丰富，多为嗜酸性。\n电镜下，胞质内有很多溶酶体、吞饮小泡、吞噬体、微丝和微管。\n具有趋化性变形运动和强烈的吞噬能力，能合成并分泌多种生物活性物质，参与免疫应答的调节。",
+  "options": null
+ },
+ {
+  "id": 98,
+  "chapter": "结缔组织",
+  "type": "名词解释",
+  "question": "肥大细胞",
+  "answer": "细胞体积较大，呈圆形或椭圆形，胞核小而圆，居中。胞质丰富，充满粗大的异染颗粒，颗粒易溶于水，在 HE 切片上不易看到。\n电镜下，胞质内含大量膜包颗粒，颗粒内含肝素、组胺及嗜酸性粒细胞趋化因子等，胞质中含有白三烯。\n主要参与过敏反应。",
+  "options": null
+ },
+ {
+  "id": 99,
+  "chapter": "结缔组织",
+  "type": "名词解释",
+  "question": "浆细胞",
+  "answer": "由 B 淋巴细胞分化而成。胞体呈圆形或卵圆形，胞核圆形，常偏于细胞一侧。核异染色质附于核膜边缘，呈车轮状排列，核仁明显。胞质强嗜碱性，近胞核处有一浅染区，是中心体及高尔基复合体所在的部位。\n电镜下，胞质内可见大量平行排列的粗面内质网、丰富的游离核糖体及发达的高尔基复合体。\n能合成和分泌免疫球蛋白，即抗体，参与机体体液免疫。",
+  "options": null
+ },
+ {
+  "id": 100,
+  "chapter": "结缔组织",
+  "type": "简答题",
+  "question": "简述结缔组织的一般特征。",
+  "answer": "① 细胞少，种类多，散在分布于细胞外基质中，无极性。\n② 细胞外基质多，由基质、纤维和组织液构成。基质为均质状，纤维呈细丝状，组织液不断循环更新。\n③ 由间充质分化形成。\n④ 在体内分布广泛，具有连接、支持、营养和保护作用。",
+  "options": null
+ },
+ {
+  "id": 101,
+  "chapter": "结缔组织",
+  "type": "简答题",
+  "question": "简述疏松结缔组织的组成。",
+  "answer": "由细胞和细胞外基质组成。\n① 细胞包括成纤维细胞、脂肪细胞、巨噬细胞、肥大细胞、浆细胞、未分化的间充质细胞和白细胞。\n② 细胞外基质包括纤维（胶原纤维、弹性纤维和网状纤维）、基质（形成分子筛）及组织液。",
+  "options": null
+ },
+ {
+  "id": 102,
+  "chapter": "结缔组织",
+  "type": "简答题",
+  "question": "简述成纤维细胞的光、电镜结构特点及功能。",
+  "answer": "成纤维细胞是疏松结缔组织的主要细胞。细胞形态不规则，体积较大，扁平多突起。胞核较大、椭圆形、着色浅，核仁明显，胞质弱嗜碱性。\n电镜下，胞质内有丰富的粗面内质网、游离核糖体及发达的高尔基复合体。\n能合成纤维和分泌基质，并具有较强的再生能力。机能相对静止时称纤维细胞，体积较小、呈梭形，胞核小、着色深，核仁不明显，胞质弱嗜酸性。在手术或创伤时，可转化为功能活跃的成纤维细胞，加速纤维和基质的合成。",
+  "options": null
+ },
+ {
+  "id": 103,
+  "chapter": "结缔组织",
+  "type": "简答题",
+  "question": "简述浆细胞的光、电镜结构特点及功能。",
+  "answer": "胞体呈圆形或卵圆形，胞核圆形，常偏于细胞一侧。核异染色质附于核膜边缘，呈车轮状排列，核仁明显。胞质强嗜碱性，近胞核处有一浅染区，是中心体及高尔基复合体所在的部位。\n电镜下，胞质内可见大量平行排列的粗面内质网、丰富的游离核糖体及发达的高尔基复合体。\n能合成和分泌免疫球蛋白，即抗体，参与机体体液免疫。",
+  "options": null
+ },
+ {
+  "id": 104,
+  "chapter": "结缔组织",
+  "type": "论述题",
+  "question": "疏松结缔组织的组成，各种组成细胞的光、电镜结构特点及功能。",
+  "answer": "（一）细胞，共七种\n\n1. 成纤维细胞\n细胞形态不规则，体积较大，扁平多突起。胞核较大、椭圆形、着色浅，核仁明显，胞质弱嗜碱性。\n电镜下，胞质内有丰富的粗面内质网、游离核糖体及发达的高尔基复合体。\n能合成纤维和分泌基质，并具有较强的再生能力。机能相对静止时称纤维细胞，体积较小、呈梭形，胞核小、着色深，核仁不明显，胞质弱嗜酸性。在手术或创伤时，可转化为功能活跃的成纤维细胞，加速纤维和基质的合成。\n\n2. 巨噬细胞\n细胞呈圆形、椭圆形或不规则形，表面常伸出伪足。胞核小而圆、染色较深，胞质丰富，多为嗜酸性。\n电镜下，胞质内有很多溶酶体、吞饮小泡、吞噬体、微丝和微管。\n具有趋化性变形运动和强烈的吞噬能力，能合成并分泌多种生物活性物质，参与免疫应答的调节。\n\n3. 肥大细胞\n细胞体积较大，呈圆形或椭圆形，胞核小而圆，居中。胞质丰富，充满粗大的异染颗粒，颗粒易溶于水，在 HE 切片上不易看到。\n电镜下，胞质内含大量膜包颗粒，颗粒内含肝素、组胺及嗜酸性粒细胞趋化因子等，胞质中含有白三烯。\n主要参与过敏反应。组胺和白三烯可使毛细血管及微静脉通透性增强，液体渗出，导致局部组织水肿，还可使细支气管平滑肌痉挛，引起哮喘。肝素有抗凝血作用。嗜酸性粒细胞趋化因子可引导嗜酸性粒细胞向变态反应部位聚集。\n\n4. 浆细胞\n胞体呈圆形或卵圆形，胞核圆形，常偏于细胞一侧。核异染色质附于核膜边缘，呈车轮状排列，核仁明显。胞质强嗜碱性，近胞核处有一浅染区，是中心体及高尔基复合体所在的部位。\n电镜下，胞质内可见大量平行排列的粗面内质网、丰富的游离核糖体及发达的高尔基复合体。\n能合成和分泌免疫球蛋白，即抗体，参与机体体液免疫。\n\n5. 脂肪细胞\n细胞呈球形，体积较大，胞质充满脂滴，常将胞核挤向一侧。核扁圆形，着色深。HE 染色切片中脂滴被溶剂溶解，细胞呈空泡状。能合成和贮存脂肪。\n\n6. 未分化的间充质细胞\n分化程度较低，在某些条件下可分化为各种结缔组织细胞。\n\n7. 白细胞\n\n（二）细胞外基质\n\n1. 纤维\n胶原纤维粗细不等，HE 染色呈粉红色，波浪形，交织分布。电镜下可见其由更细的胶原原纤维构成。韧性强，是结缔组织具有支持作用的物质基础。\n弹性纤维经特殊染色显示，常分支交织成网，由均质状的弹性蛋白和微原纤维束组成，弹性强。\n网状纤维细短，分支较多，交织成网。电镜下可见类似胶原纤维的周期性横纹，银染呈黑色，又称嗜银纤维。\n\n2. 基质形成具有屏障作用的分子筛。\n\n3. 组织液是不断循环更新的液体。",
+  "options": null
+ }
+]; let bank=base.slice(), extra=[];try{extra=JSON.parse(localStorage.getItem('histology-extra-v1')||'[]')}catch(e){};const key=q=>JSON.stringify([q.chapter,q.type,q.question,q.options]);function merge(items){const seen=new Set(bank.map(key));let n=0;for(const q of items){if(!seen.has(key(q))){seen.add(key(q));bank.push(q);n++}}return n}merge(extra);
+let current,mode,locked=false;
+const $=id=>document.getElementById(id);
+const score=[{done:0,correct:0,judged:0},{done:0,correct:0,judged:0}];
+const pool=m=>bank.filter(q=>(q.type==='英译汉')===(m===0));
+function stats(){
+ $('chap').textContent=new Set(bank.map(q=>q.chapter)).size+' 个章节';
+ $('wc').textContent='英译汉 · '+pool(0).length+' 个词条';
+ $('qc').textContent='混合题型 · '+pool(1).length+' 道题';
+ if(mode==null)return;
+ const {done,correct,judged}=score[mode];
+ $('stats').textContent=(mode?'刷题':'刷单词')+' · 已答 '+done+(judged?' · 自动判对 '+correct+'/'+judged:'');
+}
+function start(m){
+ mode=m;$('home').hidden=true;$('practice').hidden=false;
+ $('practice').classList.toggle('word',!m);
+ $('next').textContent=m?'下一题':'下一个单词';
+ draw()
+}
+$('words').onclick=()=>start(0);$('quiz').onclick=()=>start(1);
+$('back').onclick=()=>{$('practice').hidden=true;$('home').hidden=false;$(mode?'quiz':'words').focus();mode=null};
+function randomIndex(n){const a=new Uint32Array(1),limit=4294967296-4294967296%n;do{crypto.getRandomValues(a)}while(a[0]>=limit);return a[0]%n}function draw(){const items=pool(mode);current=items[randomIndex(items.length)];$("feedback").textContent="";locked=false;$('tag').textContent=current.chapter+' / '+current.type;$('question').textContent=current.question;$('inputs').replaceChildren();$('feedback').hidden=true;$('submit').disabled=false;$('next').disabled=true;if(current.options){current.options.forEach((v,i)=>{const l=document.createElement('label');l.className='opt';const inp=document.createElement('input');inp.type=current.type.includes('多选')?'checkbox':'radio';inp.name='answer';inp.value=String.fromCharCode(65+i);l.append(inp,document.createTextNode(inp.value+'. '+v));$('inputs').append(l)})}else{const t=document.createElement('textarea');t.id='written';t.setAttribute('aria-label',mode?'输入答案':'输入中文释义');t.placeholder=mode?'在这里输入答案…':'输入中文释义';if(!mode){t.rows=1;t.onkeydown=e=>{if(e.key==='Enter'&&!e.isComposing){e.preventDefault();$('submit').click()}}};$('inputs').append(t)}stats();$('question').focus({preventScroll:true});window.scrollTo(0,0)}const normalize=s=>s.normalize('NFKC').replace(/[\s、，,。；;：:]/g,'');$('submit').onclick=()=>{if(locked)return;const a=current.options?[...document.querySelectorAll('input[name=answer]:checked')].map(x=>x.value).join(''):$('written').value.trim();if(!a){$('feedback').textContent='请先输入或选择答案。';$('feedback').hidden=false;return}locked=true;score[mode].done++;let result='请对照参考答案自行判断。';if(current.options||current.type==='英译汉'){score[mode].judged++;const ok=normalize(a)===normalize(current.answer);if(ok)score[mode].correct++;result=ok?'回答正确！':'与参考答案不一致。'}let ans=current.answer;if(current.options)ans=[...ans].map(c=>c+'. '+current.options[c.charCodeAt(0)-65]).join('；');$('feedback').textContent=result+'\n\n你的答案：'+a+'\n\n参考答案：\n'+ans+(current.note?'\n\n注：'+current.note:'');$('feedback').hidden=false;$('submit').disabled=true;$('next').disabled=false;$('inputs').querySelectorAll('input,textarea').forEach(x=>x.disabled=true);stats()};$('next').onclick=draw;$('import').onchange=async e=>{try{const items=JSON.parse(await e.target.files[0].text());if(!Array.isArray(items)||!items.every(q=>q&&typeof q.chapter==='string'&&typeof q.type==='string'&&typeof q.question==='string'&&typeof q.answer==='string'&&(!q.options||(Array.isArray(q.options)&&q.options.every(x=>typeof x==='string')))))throw Error('格式不正确');const n=merge(items);extra=bank.filter(q=>!base.some(b=>key(b)===key(q)));let msg=`新增 ${n} 题，现有 ${bank.length} 题。`;try{localStorage.setItem('histology-extra-v1',JSON.stringify(extra))}catch(e){msg+=' 浏览器无法保存，请导出完整题库。'}$('status').textContent=msg;stats()}catch(err){$('status').textContent='导入失败：'+err.message}e.target.value=''};$('export').onclick=()=>{const u=URL.createObjectURL(new Blob([JSON.stringify(bank,null,2)],{type:'application/json'}));const a=document.createElement('a');a.href=u;a.download='histology_questions.json';a.click();setTimeout(()=>URL.revokeObjectURL(u),1000)};stats();</script></html>
