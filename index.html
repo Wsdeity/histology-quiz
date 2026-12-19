@@ -3,8 +3,8 @@
 #study h2{margin:0}#study .bar{margin-bottom:10px}#list>div{display:grid;grid-template-columns:26px 1.3fr 1fr;align-items:center;gap:8px;padding:8px 0;border-top:1px solid #e5ebf4;overflow-wrap:anywhere;line-height:1.4}#list b{font:600 18px Georgia;color:#204c90}#list .miss{color:#ae391b}#list.mask span:last-child{visibility:hidden}#toggle{font-size:14px;padding:6px 10px}#meter{width:100%;height:7px;accent-color:#2456a6}#study .row button{flex:auto}#study .row{position:sticky;bottom:0;padding:10px 0;background:white}@media(max-width:500px){#list b{font-size:16px}#list>div{grid-template-columns:18px 1.2fr 1fr;font-size:15px}}
 #scope select{width:100%;padding:12px;border:1px solid #b8c9df;border-radius:10px;color:inherit;background:white;margin-top:8px}
 #scope h2,#review h2{margin:0;font-size:21px}
-#allQ{width:100%;text-align:left;padding:20px;margin-bottom:18px;background:#20529c;font-size:20px;font-weight:650}
-#allQ small{display:block;font-weight:400;font-size:14px;color:#e1edff}
+#allQ,#allChoice{width:100%;text-align:left;padding:20px;margin-bottom:18px;background:#20529c;font-size:20px;font-weight:650}
+#allQ small,#allChoice small{display:block;font-weight:400;font-size:14px;color:#e1edff}
 #scope .row button,#review .row button{flex:auto}
 #review .row{position:sticky;bottom:0;padding:12px 0;background:#f4f7fc}
 #cards article{margin:14px 0;overflow-wrap:anywhere}
@@ -20,7 +20,7 @@
 <p class="muted">按章节练习时，每轮不重复。全部随机刷时，自动避开最近 50 题。</p></section>
 <section id="scope" hidden>
 <div class="bar"><button id="qHome" class="secondary">返回首页</button><span class="muted">刷题</span></div>
-<button id="allQ">全部随机刷　→<small id="allCount"></small></button>
+<div class="card" style="margin-bottom:18px"><h2 style="margin-bottom:12px">全部章节随机刷</h2><button id="allQ">全部题型随机刷　→<small id="allCount"></small></button><button id="allChoice" style="margin-bottom:0">只刷选择题　→<small id="choiceCount"></small></button></div>
 <div class="card"><h2>按章节刷</h2><label class="muted" for="chapter">选择章节</label><select id="chapter"></select>
 <div style="margin-top:12px"><label for="kind" class="muted">选择题型</label><select id="kind"></select></div>
 <p class="muted" id="hint"></p><div class="row"><button id="readQ">先背后答</button><button id="directQ" class="secondary">直接答题</button></div></div></section>
@@ -7018,7 +7018,7 @@ function stats(){
  if(!mode){$('stats').textContent=$('study').hidden?'测验 · '+(pos+1)+' / '+order.length:finished?'测验结果':'背诵 · '+group.length+' 个词';return}
  if(mode===1&&deck){$('stats').textContent=deck[0].chapter+' · 第 '+(idx+1)+' / '+deck.length+' 题';return}
  const {done,correct,judged}=score[mode];
- $('stats').textContent=(mode===1?'刷题':'全部随机刷')+' · 已答 '+done+(judged?' · 自动判对 '+correct+'/'+judged:'');
+ $('stats').textContent=(mode===1?(choiceOnly?'全部章节 · 选择题':'全部题型随机刷'):'全部随机刷')+' · 已答 '+done+(judged?' · 自动判对 '+correct+'/'+judged:'');
 }
 function start(m){
  mode=m;$('wordMenu').hidden=true;$('home').hidden=true;$('practice').hidden=false;
@@ -7035,7 +7035,7 @@ $('words').onclick=()=>wordMenu('studyWords');
 $('studyWords').onclick=()=>start(0);
 $('randomWords').onclick=()=>start(2);
 let deck=null,idx=0,chapterScore;
-let guided=false;
+let guided=false,choiceOnly=false;
 const kindOf=q=>q.options?'选择题':q.type;
 const longQ=q=>!q.options&&['名词解释','简答题','论述题'].includes(q.type);
 function qMenu(){
@@ -7051,7 +7051,7 @@ function fillChapters(){
  sel.replaceChildren();
  for(const [c,n] of counts)sel.add(new Option(c+' · '+n+' 题',c));
  if(counts.has(before))sel.value=before;
- $('allCount').textContent=counts.size+' 个章节 · '+pool(1).length+' 道题';fillKinds()
+ $('allCount').textContent=counts.size+' 个章节 · '+pool(1).length+' 道题';const choices=pool(1).filter(q=>q.options);$('choiceCount').textContent='单选、多选、配伍选择题 · '+choices.length+' 道题';$('allChoice').disabled=!choices.length;fillKinds()
 }
 function inChapter(){return pool(1).filter(q=>q.chapter===$('chapter').value)}
 function fillKinds(){
@@ -7115,7 +7115,9 @@ function finishChapter(){
 }
 $('quiz').onclick=$('switchQ').onclick=$('changeQ').onclick=qMenu;
 $('qHome').onclick=()=>{$('scope').hidden=true;home('quiz')};
-$('allQ').onclick=()=>{deck=null;guided=false;$('scope').hidden=true;start(1)};
+function runRandom(only){choiceOnly=only;deck=null;guided=false;$('scope').hidden=true;start(1)}
+$('allQ').onclick=()=>runRandom(false);
+$('allChoice').onclick=()=>runRandom(true);
 $('readQ').onclick=()=>{guided=true;readChapter()};
 $('directQ').onclick=()=>{guided=false;runChapter()};
 $('goQ').onclick=runChapter;
@@ -7210,7 +7212,7 @@ function draw(){
  $('meter').hidden=false;$('meter').max=deck.length;$('meter').value=idx;
  $('next').textContent=idx+1===deck.length?'查看结果':'下一题'
  }
- current=mode===1&&deck?deck[idx]:mode?pick(pool(mode),mode):order[pos];setPreview(!!(mode===1&&deck&&guided&&longQ(current)));$("feedback").textContent="";locked=false;$('tag').textContent=current.chapter+' / '+current.type;$('question').textContent=current.question;$('inputs').replaceChildren();$('feedback').hidden=true;$('submit').disabled=false;$('next').disabled=true;if(current.options){current.options.forEach((v,i)=>{const l=document.createElement('label');l.className='opt';const inp=document.createElement('input');inp.type=current.type.includes('多选')?'checkbox':'radio';inp.name='answer';inp.value=String.fromCharCode(65+i);l.append(inp,document.createTextNode(inp.value+'. '+v));$('inputs').append(l)})}else{const t=document.createElement('textarea');t.id='written';t.setAttribute('aria-label',mode===1?'输入答案':'输入中文释义');t.placeholder=mode===1?'在这里输入答案…':'输入中文释义';if(mode!==1){t.rows=1;t.onkeydown=e=>{if(e.key==='Enter'&&!e.isComposing){e.preventDefault();$('submit').click()}}};$('inputs').append(t)}stats();$('question').focus({preventScroll:true});window.scrollTo(0,0)}const normalize=s=>s.normalize('NFKC').replace(/[\s、，,。；;：:]/g,'');const acceptedWords={"simple squamous epithelium":["单层鳞状上皮"],"pseudostratified ciliated columnar epithelium":["假复层柱状纤毛上皮"],"stratified squamous epithelium":["复层鳞状上皮"],"transitional epithelium":["移行上皮","尿路上皮"],"basement membrane":["基底膜"],"fibroblast":["纤维母细胞"],"hemoglobin":["血色素"],"neutrophil":["嗜中性粒细胞"],"isogenous group":["同源细胞组"],"osteoprogenitor cell":["骨原细胞","骨前体细胞"],"osteon":["哈弗斯系统","哈氏系统","哈弗系统"],"sarcolemma":["肌细胞膜"],"sarcoplasm":["肌细胞质"],"skeletal muscle":["骨骼肌组织"],"cardiac muscle":["心肌组织"],"smooth muscle":["平滑肌组织"],"neuroglial cell":["胶质细胞"],"neuron":["神经细胞"],"Nissl body":["尼氏小体","嗜染质","尼氏质","Nissl小体"],"Ranvier node":["郎飞氏结","兰氏结","郎飞节点"],"internode":["结间段"],"tunica intima":["血管内膜"],"tunica media":["血管中膜"],"tunica adventitia":["血管外膜"],"continuous capillary":["连续型毛细血管","连续性毛细血管"],"fenestrated capillary":["有孔型毛细血管","有窗毛细血管"],"sinusoid capillary":["血窦","窦状隙"],"myocardium":["心肌层","心肌"],"large artery":["弹性动脉"],"medium-sized artery":["肌性动脉"],"sinusoid":["窦状毛细血管","窦状隙"],"lymphoid nodule":["淋巴滤泡"],"paracortical zone":["副皮质","淋巴结副皮质区"],"spleen":["脾脏"],"splenic sinusoid":["脾窦"],"periarterial lymphatic sheath":["动脉周围淋巴套"],"lamina propria":["黏膜固有层"],"chief cell":["胃主细胞","胃酶细胞"],"parietal cell":["胃壁细胞","泌酸细胞"],"intestinal villus":["小肠绒毛"],"pancreas":["胰"],"centroacinar cell":["腺泡中心细胞"],"pancreas islet":["朗格汉斯岛","胰腺岛"],"hepatic sinusoid":["肝窦"],"portal area":["汇管区","肝门管区"],"blood-air barrier":["血气屏障"],"glomerulus":["肾小球","肾血管球"],"renal capsule":["鲍曼囊","肾小球囊"],"slit membrane":["滤过裂孔膜","裂隙膜"],"filtration barrier":["滤过屏障","滤过膜","肾小球滤过膜","肾小球滤过屏障","滤过膜（滤过屏障）"],"juxtaglomerular complex":["肾小球旁器","球旁器","近球复合体","肾小球旁复合体"],"juxtaglomerular cell":["近球细胞","肾小球旁细胞"]};
+ current=mode===1&&deck?deck[idx]:mode?pick(mode===1&&choiceOnly?pool(1).filter(q=>q.options):pool(mode),mode):order[pos];setPreview(!!(mode===1&&deck&&guided&&longQ(current)));$("feedback").textContent="";locked=false;$('tag').textContent=current.chapter+' / '+current.type;$('question').textContent=current.question;$('inputs').replaceChildren();$('feedback').hidden=true;$('submit').disabled=false;$('next').disabled=true;if(current.options){current.options.forEach((v,i)=>{const l=document.createElement('label');l.className='opt';const inp=document.createElement('input');inp.type=current.type.includes('多选')?'checkbox':'radio';inp.name='answer';inp.value=String.fromCharCode(65+i);l.append(inp,document.createTextNode(inp.value+'. '+v));$('inputs').append(l)})}else{const t=document.createElement('textarea');t.id='written';t.setAttribute('aria-label',mode===1?'输入答案':'输入中文释义');t.placeholder=mode===1?'在这里输入答案…':'输入中文释义';if(mode!==1){t.rows=1;t.onkeydown=e=>{if(e.key==='Enter'&&!e.isComposing){e.preventDefault();$('submit').click()}}};$('inputs').append(t)}stats();$('question').focus({preventScroll:true});window.scrollTo(0,0)}const normalize=s=>s.normalize('NFKC').replace(/[\s、，,。；;：:]/g,'');const acceptedWords={"simple squamous epithelium":["单层鳞状上皮"],"pseudostratified ciliated columnar epithelium":["假复层柱状纤毛上皮"],"stratified squamous epithelium":["复层鳞状上皮"],"transitional epithelium":["移行上皮","尿路上皮"],"basement membrane":["基底膜"],"fibroblast":["纤维母细胞"],"hemoglobin":["血色素"],"neutrophil":["嗜中性粒细胞"],"isogenous group":["同源细胞组"],"osteoprogenitor cell":["骨原细胞","骨前体细胞"],"osteon":["哈弗斯系统","哈氏系统","哈弗系统"],"sarcolemma":["肌细胞膜"],"sarcoplasm":["肌细胞质"],"skeletal muscle":["骨骼肌组织"],"cardiac muscle":["心肌组织"],"smooth muscle":["平滑肌组织"],"neuroglial cell":["胶质细胞"],"neuron":["神经细胞"],"Nissl body":["尼氏小体","嗜染质","尼氏质","Nissl小体"],"Ranvier node":["郎飞氏结","兰氏结","郎飞节点"],"internode":["结间段"],"tunica intima":["血管内膜"],"tunica media":["血管中膜"],"tunica adventitia":["血管外膜"],"continuous capillary":["连续型毛细血管","连续性毛细血管"],"fenestrated capillary":["有孔型毛细血管","有窗毛细血管"],"sinusoid capillary":["血窦","窦状隙"],"myocardium":["心肌层","心肌"],"large artery":["弹性动脉"],"medium-sized artery":["肌性动脉"],"sinusoid":["窦状毛细血管","窦状隙"],"lymphoid nodule":["淋巴滤泡"],"paracortical zone":["副皮质","淋巴结副皮质区"],"spleen":["脾脏"],"splenic sinusoid":["脾窦"],"periarterial lymphatic sheath":["动脉周围淋巴套"],"lamina propria":["黏膜固有层"],"chief cell":["胃主细胞","胃酶细胞"],"parietal cell":["胃壁细胞","泌酸细胞"],"intestinal villus":["小肠绒毛"],"pancreas":["胰"],"centroacinar cell":["腺泡中心细胞"],"pancreas islet":["朗格汉斯岛","胰腺岛"],"hepatic sinusoid":["肝窦"],"portal area":["汇管区","肝门管区"],"blood-air barrier":["血气屏障"],"glomerulus":["肾小球","肾血管球"],"renal capsule":["鲍曼囊","肾小球囊"],"slit membrane":["滤过裂孔膜","裂隙膜"],"filtration barrier":["滤过屏障","滤过膜","肾小球滤过膜","肾小球滤过屏障","滤过膜（滤过屏障）"],"juxtaglomerular complex":["肾小球旁器","球旁器","近球复合体","肾小球旁复合体"],"juxtaglomerular cell":["近球细胞","肾小球旁细胞"]};
 const wordKey=s=>normalize(s).toLowerCase().replace(/[－‐‑–—﹣-]/g,'').replace(/粘/g,'黏');
 function gradeAnswer(q,input){
  if(q.options)return normalize(input)===normalize(q.answer);
