@@ -1,11 +1,12 @@
 <!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>组胚随机刷题</title><style>*{box-sizing:border-box}body{margin:0;background:#f3f5f8;color:#202733;font:16px/1.7 system-ui,sans-serif}main{max-width:760px;margin:auto;padding:24px 16px}h1{font-size:26px;margin:0}header{margin-bottom:20px}.muted{color:#637083;font-size:14px}.card{background:white;border:1px solid #dce2ea;border-radius:18px;padding:24px;box-shadow:0 8px 30px #182a4010}h2{font-size:21px;white-space:pre-wrap;overflow-wrap:anywhere}button,textarea,select{font:inherit}button{border:0;border-radius:10px;padding:11px 18px;cursor:pointer;background:#2456a6;color:white}button:disabled{opacity:.4;cursor:default}.secondary{background:#e8edf5;color:#24466e}.row{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}textarea{width:100%;min-height:120px;padding:12px;border:1px solid #aebccc;border-radius:10px;resize:vertical}label.opt{display:flex;align-items:center;gap:12px;padding:12px;margin:8px 0;border:1px solid #dce2ea;border-radius:10px;cursor:pointer}label.opt:has(input:checked){background:#eaf1ff;border-color:#2456a6}input{accent-color:#2456a6}#feedback{white-space:pre-wrap;background:#eef5f0;padding:16px;border-radius:10px;margin-top:18px;overflow-wrap:anywhere}#tag{color:#2456a6;font-weight:600}details{margin-top:22px}input[type=file]{max-width:100%}
 [hidden]{display:none!important}body{background:#f4f7fc;color:#182c4c}main{padding-top:clamp(28px,8vh,90px)}header,.bar{display:flex;align-items:center;justify-content:space-between;gap:12px}header{border-bottom:1px solid #d9e1ee;padding-bottom:16px}h1{font-size:19px}#home{margin:42px 0}#home h2{font-size:29px;letter-spacing:.04em;margin:0 0 20px}.grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}.mode{text-align:left;padding:26px;background:white;border:1px solid #d9e1ee;border-radius:20px;color:#214d9c;box-shadow:0 6px 24px #20397108}.mode:hover{border-color:currentColor;transform:translateY(-2px)}.mode strong{display:block;font-size:25px;margin-top:23px}.mode small{font-size:15px;color:#526479}.mode i{display:grid;place-items:center;background:#e7efff;width:56px;height:56px;border-radius:15px;font: bold 25px Georgia}.mode:last-child{color:#106958}.mode:last-child i{background:#def4ec;font: bold 24px system-ui}.bar{margin-bottom:18px;flex-wrap:wrap}#back{font-size:14px;padding:7px 12px}#question:focus{outline:none}.word #question{text-align:center;font:600 clamp(26px,5vw,36px)/1.3 Georgia;margin:40px 0}.word #written{min-height:58px;text-align:center}.word .row{justify-content:center}#feedback{line-height:1.85}summary{cursor:pointer;color:#50627e;font-size:15px}button:focus-visible,textarea:focus-visible{outline:3px solid #78aaff}button:not(:disabled):hover{filter:brightness(.97)}@media(max-width:560px){.grid{grid-template-columns:1fr}.mode{padding:20px}.mode i{float:left;margin:6px 18px 0 0}.mode strong{margin:0;font-size:22px}.card{padding:18px}#home{margin:26px 0}#home h2{font-size:24px}h1{font-size:17px}.row button{flex:1;padding:11px 8px}}
+#study h2{margin:0}#study .bar{margin-bottom:10px}#list>div{display:grid;grid-template-columns:26px 1.3fr 1fr;align-items:center;gap:8px;padding:8px 0;border-top:1px solid #e5ebf4;overflow-wrap:anywhere;line-height:1.4}#list b{font:600 18px Georgia;color:#204c90}#list .miss{color:#ae391b}#list.mask span:last-child{visibility:hidden}#toggle{font-size:14px;padding:6px 10px}#meter{width:100%;height:7px;accent-color:#2456a6}#study .row button{flex:auto}#study .row{position:sticky;bottom:0;padding:10px 0;background:white}@media(max-width:500px){#list b{font-size:16px}#list>div{grid-template-columns:18px 1.2fr 1fr;font-size:15px}}
 </style><main><header><h1>组织学与胚胎学</h1><span id="chap" class="muted"></span></header>
 <section id="home"><h2>选择练习模式</h2><div class="grid">
 <button class="mode" id="words"><i aria-hidden="true">Aa</i><strong>刷单词</strong><small id="wc"></small></button>
 <button class="mode" id="quiz"><i aria-hidden="true">✓</i><strong>刷题</strong><small id="qc"></small></button></div>
-<p class="muted">两种模式分别记录。超过 50 题时随机抽取，避开最近 50 题；不足或等于 50 题时，每轮全部练完再重复。</p></section>
-<div id="practice" hidden><div class="bar"><button id="back" class="secondary">切换模式</button><span class="muted" id="stats"></span></div><section class="card"><div id="tag"></div><h2 id="question" tabindex="-1"></h2><div id="inputs"></div><div class="row"><button id="submit">确认答案</button><button id="next" class="secondary" disabled>下一题</button></div><div id="feedback" hidden aria-live="polite"></div></section></div><details><summary>题库管理</summary><p class="muted">可导入新增 JSON 题库，自动合并并去重。英译汉自动归入单词库，其余归入习题库。新增题目保存在当前浏览器（若浏览器允许本地存储）。</p><input id="import" type="file" accept=".json,application/json"><button class="secondary" id="export">导出完整题库</button><p id="status" class="muted"></p></details></main><script>
+<p class="muted">单词每组 10 个，先背诵，再打乱顺序测验。两种模式分别记录。超过 50 题时随机抽取，避开最近 50 题；不足或等于 50 题时，每轮全部练完再重复。</p></section>
+<div id="practice" hidden><div class="bar"><button id="back" class="secondary">切换模式</button><span class="muted" id="stats"></span></div><section id="study" class="card" hidden><div class="bar"><h2 id="heading"></h2><button id="toggle" class="secondary">隐藏中文</button></div><div id="list"></div><div class="row"><button id="begin">开始测验</button><button id="redo" class="secondary">重测错词</button><button id="more">下一组</button></div></section><section class="card" id="testing"><progress id="meter" hidden aria-label="测验进度"></progress><div id="tag"></div><h2 id="question" tabindex="-1"></h2><div id="inputs"></div><div class="row"><button id="submit">确认答案</button><button id="next" class="secondary" disabled>下一题</button></div><div id="feedback" hidden aria-live="polite"></div></section></div><details><summary>题库管理</summary><p class="muted">可导入新增 JSON 题库，自动合并并去重。英译汉自动归入单词库，其余归入习题库。新增题目保存在当前浏览器（若浏览器允许本地存储）。</p><input id="import" type="file" accept=".json,application/json"><button class="secondary" id="export">导出完整题库</button><p id="status" class="muted"></p></details></main><script>
 const base=[
  {
   "id": 1,
@@ -3290,9 +3291,10 @@ const score=[{done:0,correct:0,judged:0},{done:0,correct:0,judged:0}];
 const pool=m=>bank.filter(q=>(q.type==='英译汉')===(m===0));
 function stats(){
  $('chap').textContent=new Set(bank.map(q=>q.chapter)).size+' 个章节';
- $('wc').textContent='英译汉 · '+pool(0).length+' 个词条';
+ $('wc').textContent='每组 10 词 · 共 '+pool(0).length+' 词';
  $('qc').textContent='混合题型 · '+pool(1).length+' 道题';
  if(mode==null)return;
+ if(!mode){$('stats').textContent=$('study').hidden?'测验 · '+(pos+1)+' / '+order.length:finished?'测验结果':'背诵 · '+group.length+' 个词';return}
  const {done,correct,judged}=score[mode];
  $('stats').textContent=(mode?'刷题':'刷单词')+' · 已答 '+done+(judged?' · 自动判对 '+correct+'/'+judged:'');
 }
@@ -3300,7 +3302,8 @@ function start(m){
  mode=m;$('home').hidden=true;$('practice').hidden=false;
  $('practice').classList.toggle('word',!m);
  $('next').textContent=m?'下一题':'下一个单词';
- draw()
+ if(!m){showList(finished);return}
+ $('study').hidden=true;$('testing').hidden=false;$('meter').hidden=true;draw()
 }
 $('words').onclick=()=>start(0);$('quiz').onclick=()=>start(1);
 $('back').onclick=()=>{$('practice').hidden=true;$('home').hidden=false;$(mode?'quiz':'words').focus();mode=null};
@@ -3341,4 +3344,40 @@ function pick(items,m){
  try{localStorage.setItem(storageKey,JSON.stringify({recent:histories[m],used}))}catch{}
  return entries.get(id)
 }
-function draw(){current=pick(pool(mode),mode);$("feedback").textContent="";locked=false;$('tag').textContent=current.chapter+' / '+current.type;$('question').textContent=current.question;$('inputs').replaceChildren();$('feedback').hidden=true;$('submit').disabled=false;$('next').disabled=true;if(current.options){current.options.forEach((v,i)=>{const l=document.createElement('label');l.className='opt';const inp=document.createElement('input');inp.type=current.type.includes('多选')?'checkbox':'radio';inp.name='answer';inp.value=String.fromCharCode(65+i);l.append(inp,document.createTextNode(inp.value+'. '+v));$('inputs').append(l)})}else{const t=document.createElement('textarea');t.id='written';t.setAttribute('aria-label',mode?'输入答案':'输入中文释义');t.placeholder=mode?'在这里输入答案…':'输入中文释义';if(!mode){t.rows=1;t.onkeydown=e=>{if(e.key==='Enter'&&!e.isComposing){e.preventDefault();$('submit').click()}}};$('inputs').append(t)}stats();$('question').focus({preventScroll:true});window.scrollTo(0,0)}const normalize=s=>s.normalize('NFKC').replace(/[\s、，,。；;：:]/g,'');$('submit').onclick=()=>{if(locked)return;const a=current.options?[...document.querySelectorAll('input[name=answer]:checked')].map(x=>x.value).join(''):$('written').value.trim();if(!a){$('feedback').textContent='请先输入或选择答案。';$('feedback').hidden=false;return}locked=true;score[mode].done++;let result='请对照参考答案自行判断。';if(current.options||current.type==='英译汉'){score[mode].judged++;const ok=normalize(a)===normalize(current.answer);if(ok)score[mode].correct++;result=ok?'回答正确！':'与参考答案不一致。'}let ans=current.answer;if(current.options)ans=[...ans].map(c=>c+'. '+current.options[c.charCodeAt(0)-65]).join('；');$('feedback').textContent=result+'\n\n你的答案：'+a+'\n\n参考答案：\n'+ans+(current.note?'\n\n注：'+current.note:'');$('feedback').hidden=false;$('submit').disabled=true;$('next').disabled=false;$('inputs').querySelectorAll('input,textarea').forEach(x=>x.disabled=true);stats()};$('next').onclick=draw;$('import').onchange=async e=>{try{const items=JSON.parse(await e.target.files[0].text());if(!Array.isArray(items)||!items.every(q=>q&&typeof q.chapter==='string'&&typeof q.type==='string'&&typeof q.question==='string'&&typeof q.answer==='string'&&(!q.options||(Array.isArray(q.options)&&q.options.every(x=>typeof x==='string')))))throw Error('格式不正确');const n=merge(items);extra=bank.filter(q=>!base.some(b=>key(b)===key(q)));let msg=`新增 ${n} 题，现有 ${bank.length} 题。`;try{localStorage.setItem('histology-extra-v1',JSON.stringify(extra))}catch(e){msg+=' 浏览器无法保存，请导出完整题库。'}$('status').textContent=msg;stats()}catch(err){$('status').textContent='导入失败：'+err.message}e.target.value=''};$('export').onclick=()=>{const u=URL.createObjectURL(new Blob([JSON.stringify(bank,null,2)],{type:'application/json'}));const a=document.createElement('a');a.href=u;a.download='histology_questions.json';a.click();setTimeout(()=>URL.revokeObjectURL(u),1000)};stats();</script></html>
+let group=[],order=[],pos=0,missed=[],finished=false;
+function showList(done){
+ if(!group.length){
+  const words=[...new Map(pool(0).map(q=>[q.question.trim().toLowerCase(),q])).values()];
+  group=Array.from({length:Math.min(10,words.length)},()=>pick(words,0))
+ }
+ finished=done;
+ $('study').hidden=false;$('testing').hidden=true;
+ $('inputs').replaceChildren();$('feedback').textContent='';
+ $('heading').textContent=done?'答对 '+(order.length-missed.length)+' / '+order.length:'本组单词';
+ $('begin').textContent=done?'重测整组':'开始测验';
+ $('redo').hidden=!done||!missed.length;$('more').hidden=!done;
+ $('toggle').hidden=done;$('toggle').textContent='隐藏中文';
+ const list=$('list');list.className='';list.replaceChildren();
+ (done?order:group).forEach((q,i)=>{
+  const row=document.createElement('div'),bad=missed.includes(q);
+  for(const [tag,value,cls] of [['span',done?(bad?'✗':'✓'):i+1,bad&&done?'miss':'muted'],['b',q.question,''],['span',q.answer,'']]){
+   const el=document.createElement(tag);el.textContent=value;el.className=cls;row.append(el)
+  }
+  list.append(row)
+ });stats();window.scrollTo(0,0)
+}
+$('toggle').onclick=()=>{$('toggle').textContent=$('list').classList.toggle('mask')?'显示中文':'隐藏中文'};
+function testWords(words){
+ finished=false;order=words.slice();pos=0;missed=[];
+ for(let i=order.length-1;i>0;i--){const j=randomIndex(i+1);[order[i],order[j]]=[order[j],order[i]]}
+ $('study').hidden=true;$('testing').hidden=false;draw()
+}
+$('begin').onclick=()=>testWords(group);
+$('redo').onclick=()=>testWords(missed);
+$('more').onclick=()=>{group=[];showList(false)};
+function draw(){
+ if(!mode){
+  $('meter').hidden=false;$('meter').max=order.length;$('meter').value=pos;
+  $('next').textContent=pos+1===order.length?'查看结果':'下一个单词'
+ }
+ current=mode?pick(pool(mode),mode):order[pos];$("feedback").textContent="";locked=false;$('tag').textContent=current.chapter+' / '+current.type;$('question').textContent=current.question;$('inputs').replaceChildren();$('feedback').hidden=true;$('submit').disabled=false;$('next').disabled=true;if(current.options){current.options.forEach((v,i)=>{const l=document.createElement('label');l.className='opt';const inp=document.createElement('input');inp.type=current.type.includes('多选')?'checkbox':'radio';inp.name='answer';inp.value=String.fromCharCode(65+i);l.append(inp,document.createTextNode(inp.value+'. '+v));$('inputs').append(l)})}else{const t=document.createElement('textarea');t.id='written';t.setAttribute('aria-label',mode?'输入答案':'输入中文释义');t.placeholder=mode?'在这里输入答案…':'输入中文释义';if(!mode){t.rows=1;t.onkeydown=e=>{if(e.key==='Enter'&&!e.isComposing){e.preventDefault();$('submit').click()}}};$('inputs').append(t)}stats();$('question').focus({preventScroll:true});window.scrollTo(0,0)}const normalize=s=>s.normalize('NFKC').replace(/[\s、，,。；;：:]/g,'');$('submit').onclick=()=>{if(locked)return;const a=current.options?[...document.querySelectorAll('input[name=answer]:checked')].map(x=>x.value).join(''):$('written').value.trim();if(!a){$('feedback').textContent='请先输入或选择答案。';$('feedback').hidden=false;return}locked=true;score[mode].done++;let result='请对照参考答案自行判断。';if(current.options||current.type==='英译汉'){score[mode].judged++;const ok=normalize(a)===normalize(current.answer);if(!mode){if(!ok)missed.push(current);$('meter').value=pos+1}if(ok)score[mode].correct++;result=ok?'回答正确！':'与参考答案不一致。'}let ans=current.answer;if(current.options)ans=[...ans].map(c=>c+'. '+current.options[c.charCodeAt(0)-65]).join('；');$('feedback').textContent=result+'\n\n你的答案：'+a+'\n\n参考答案：\n'+ans+(current.note?'\n\n注：'+current.note:'');$('feedback').hidden=false;$('submit').disabled=true;$('next').disabled=false;$('inputs').querySelectorAll('input,textarea').forEach(x=>x.disabled=true);stats()};$('next').onclick=()=>{if(!mode&&++pos===order.length)showList(true);else draw()};$('import').onchange=async e=>{try{const items=JSON.parse(await e.target.files[0].text());if(!Array.isArray(items)||!items.every(q=>q&&typeof q.chapter==='string'&&typeof q.type==='string'&&typeof q.question==='string'&&typeof q.answer==='string'&&(!q.options||(Array.isArray(q.options)&&q.options.every(x=>typeof x==='string')))))throw Error('格式不正确');const n=merge(items);extra=bank.filter(q=>!base.some(b=>key(b)===key(q)));let msg=`新增 ${n} 题，现有 ${bank.length} 题。`;try{localStorage.setItem('histology-extra-v1',JSON.stringify(extra))}catch(e){msg+=' 浏览器无法保存，请导出完整题库。'}$('status').textContent=msg;stats()}catch(err){$('status').textContent='导入失败：'+err.message}e.target.value=''};$('export').onclick=()=>{const u=URL.createObjectURL(new Blob([JSON.stringify(bank,null,2)],{type:'application/json'}));const a=document.createElement('a');a.href=u;a.download='histology_questions.json';a.click();setTimeout(()=>URL.revokeObjectURL(u),1000)};stats();</script></html>
