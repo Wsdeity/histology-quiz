@@ -4,7 +4,7 @@
 <section id="home"><h2>选择练习模式</h2><div class="grid">
 <button class="mode" id="words"><i aria-hidden="true">Aa</i><strong>刷单词</strong><small id="wc"></small></button>
 <button class="mode" id="quiz"><i aria-hidden="true">✓</i><strong>刷题</strong><small id="qc"></small></button></div>
-<p class="muted">每次从所选模式的全部章节中等概率随机抽取，可能重复。</p></section>
+<p class="muted">两种模式分别记录。超过 50 题时随机抽取，避开最近 50 题；不足或等于 50 题时，每轮全部练完再重复。</p></section>
 <div id="practice" hidden><div class="bar"><button id="back" class="secondary">切换模式</button><span class="muted" id="stats"></span></div><section class="card"><div id="tag"></div><h2 id="question" tabindex="-1"></h2><div id="inputs"></div><div class="row"><button id="submit">确认答案</button><button id="next" class="secondary" disabled>下一题</button></div><div id="feedback" hidden aria-live="polite"></div></section></div><details><summary>题库管理</summary><p class="muted">可导入新增 JSON 题库，自动合并并去重。英译汉自动归入单词库，其余归入习题库。新增题目保存在当前浏览器（若浏览器允许本地存储）。</p><input id="import" type="file" accept=".json,application/json"><button class="secondary" id="export">导出完整题库</button><p id="status" class="muted"></p></details></main><script>
 const base=[
  {
@@ -1097,4 +1097,41 @@ function start(m){
 }
 $('words').onclick=()=>start(0);$('quiz').onclick=()=>start(1);
 $('back').onclick=()=>{$('practice').hidden=true;$('home').hidden=false;$(mode?'quiz':'words').focus();mode=null};
-function randomIndex(n){const a=new Uint32Array(1),limit=4294967296-4294967296%n;do{crypto.getRandomValues(a)}while(a[0]>=limit);return a[0]%n}function draw(){const items=pool(mode);current=items[randomIndex(items.length)];$("feedback").textContent="";locked=false;$('tag').textContent=current.chapter+' / '+current.type;$('question').textContent=current.question;$('inputs').replaceChildren();$('feedback').hidden=true;$('submit').disabled=false;$('next').disabled=true;if(current.options){current.options.forEach((v,i)=>{const l=document.createElement('label');l.className='opt';const inp=document.createElement('input');inp.type=current.type.includes('多选')?'checkbox':'radio';inp.name='answer';inp.value=String.fromCharCode(65+i);l.append(inp,document.createTextNode(inp.value+'. '+v));$('inputs').append(l)})}else{const t=document.createElement('textarea');t.id='written';t.setAttribute('aria-label',mode?'输入答案':'输入中文释义');t.placeholder=mode?'在这里输入答案…':'输入中文释义';if(!mode){t.rows=1;t.onkeydown=e=>{if(e.key==='Enter'&&!e.isComposing){e.preventDefault();$('submit').click()}}};$('inputs').append(t)}stats();$('question').focus({preventScroll:true});window.scrollTo(0,0)}const normalize=s=>s.normalize('NFKC').replace(/[\s、，,。；;：:]/g,'');$('submit').onclick=()=>{if(locked)return;const a=current.options?[...document.querySelectorAll('input[name=answer]:checked')].map(x=>x.value).join(''):$('written').value.trim();if(!a){$('feedback').textContent='请先输入或选择答案。';$('feedback').hidden=false;return}locked=true;score[mode].done++;let result='请对照参考答案自行判断。';if(current.options||current.type==='英译汉'){score[mode].judged++;const ok=normalize(a)===normalize(current.answer);if(ok)score[mode].correct++;result=ok?'回答正确！':'与参考答案不一致。'}let ans=current.answer;if(current.options)ans=[...ans].map(c=>c+'. '+current.options[c.charCodeAt(0)-65]).join('；');$('feedback').textContent=result+'\n\n你的答案：'+a+'\n\n参考答案：\n'+ans+(current.note?'\n\n注：'+current.note:'');$('feedback').hidden=false;$('submit').disabled=true;$('next').disabled=false;$('inputs').querySelectorAll('input,textarea').forEach(x=>x.disabled=true);stats()};$('next').onclick=draw;$('import').onchange=async e=>{try{const items=JSON.parse(await e.target.files[0].text());if(!Array.isArray(items)||!items.every(q=>q&&typeof q.chapter==='string'&&typeof q.type==='string'&&typeof q.question==='string'&&typeof q.answer==='string'&&(!q.options||(Array.isArray(q.options)&&q.options.every(x=>typeof x==='string')))))throw Error('格式不正确');const n=merge(items);extra=bank.filter(q=>!base.some(b=>key(b)===key(q)));let msg=`新增 ${n} 题，现有 ${bank.length} 题。`;try{localStorage.setItem('histology-extra-v1',JSON.stringify(extra))}catch(e){msg+=' 浏览器无法保存，请导出完整题库。'}$('status').textContent=msg;stats()}catch(err){$('status').textContent='导入失败：'+err.message}e.target.value=''};$('export').onclick=()=>{const u=URL.createObjectURL(new Blob([JSON.stringify(bank,null,2)],{type:'application/json'}));const a=document.createElement('a');a.href=u;a.download='histology_questions.json';a.click();setTimeout(()=>URL.revokeObjectURL(u),1000)};stats();</script></html>
+function randomIndex(n){const a=new Uint32Array(1),limit=4294967296-4294967296%n;do{crypto.getRandomValues(a)}while(a[0]>=limit);return a[0]%n}
+const histories=[[],[]], rounds=[[],[]];
+function pick(items,m){
+ const storageKey='histology-draw-v2-'+m;
+ let recent=histories[m],used=rounds[m];
+ try{
+  const saved=JSON.parse(localStorage.getItem(storageKey));
+  if(saved&&Array.isArray(saved.recent)&&Array.isArray(saved.used)){
+   recent=saved.recent.slice(-50);used=saved.used;
+  }
+ }catch{}
+ const entries=new Map(items.map(q=>[key(q),q]));
+ const ids=[...entries.keys()];
+ let available;
+ if(ids.length>50){
+  const blocked=new Set(recent);
+  available=ids.filter(id=>!blocked.has(id));
+  used=[];
+ }else{
+  const seen=new Set(used);
+  available=ids.filter(id=>!seen.has(id));
+  if(!available.length){used=[];available=ids}
+  // At a round boundary, avoid recent words while keeping the order random.
+  const blocked=new Set(recent.slice(-Math.max(1,Math.floor(ids.length*0.8))));
+  const fresh=available.filter(id=>!blocked.has(id));
+  if(fresh.length)available=fresh;
+  else if(available.length>1){
+   const oldest=available.sort((a,b)=>recent.lastIndexOf(a)-recent.lastIndexOf(b));
+   available=oldest.slice(0,Math.min(3,oldest.length-1));
+  }
+ }
+ const id=available[randomIndex(available.length)];
+ if(ids.length<=50)used.push(id);
+ histories[m]=recent.concat(id).slice(-50);rounds[m]=used;
+ try{localStorage.setItem(storageKey,JSON.stringify({recent:histories[m],used}))}catch{}
+ return entries.get(id)
+}
+function draw(){current=pick(pool(mode),mode);$("feedback").textContent="";locked=false;$('tag').textContent=current.chapter+' / '+current.type;$('question').textContent=current.question;$('inputs').replaceChildren();$('feedback').hidden=true;$('submit').disabled=false;$('next').disabled=true;if(current.options){current.options.forEach((v,i)=>{const l=document.createElement('label');l.className='opt';const inp=document.createElement('input');inp.type=current.type.includes('多选')?'checkbox':'radio';inp.name='answer';inp.value=String.fromCharCode(65+i);l.append(inp,document.createTextNode(inp.value+'. '+v));$('inputs').append(l)})}else{const t=document.createElement('textarea');t.id='written';t.setAttribute('aria-label',mode?'输入答案':'输入中文释义');t.placeholder=mode?'在这里输入答案…':'输入中文释义';if(!mode){t.rows=1;t.onkeydown=e=>{if(e.key==='Enter'&&!e.isComposing){e.preventDefault();$('submit').click()}}};$('inputs').append(t)}stats();$('question').focus({preventScroll:true});window.scrollTo(0,0)}const normalize=s=>s.normalize('NFKC').replace(/[\s、，,。；;：:]/g,'');$('submit').onclick=()=>{if(locked)return;const a=current.options?[...document.querySelectorAll('input[name=answer]:checked')].map(x=>x.value).join(''):$('written').value.trim();if(!a){$('feedback').textContent='请先输入或选择答案。';$('feedback').hidden=false;return}locked=true;score[mode].done++;let result='请对照参考答案自行判断。';if(current.options||current.type==='英译汉'){score[mode].judged++;const ok=normalize(a)===normalize(current.answer);if(ok)score[mode].correct++;result=ok?'回答正确！':'与参考答案不一致。'}let ans=current.answer;if(current.options)ans=[...ans].map(c=>c+'. '+current.options[c.charCodeAt(0)-65]).join('；');$('feedback').textContent=result+'\n\n你的答案：'+a+'\n\n参考答案：\n'+ans+(current.note?'\n\n注：'+current.note:'');$('feedback').hidden=false;$('submit').disabled=true;$('next').disabled=false;$('inputs').querySelectorAll('input,textarea').forEach(x=>x.disabled=true);stats()};$('next').onclick=draw;$('import').onchange=async e=>{try{const items=JSON.parse(await e.target.files[0].text());if(!Array.isArray(items)||!items.every(q=>q&&typeof q.chapter==='string'&&typeof q.type==='string'&&typeof q.question==='string'&&typeof q.answer==='string'&&(!q.options||(Array.isArray(q.options)&&q.options.every(x=>typeof x==='string')))))throw Error('格式不正确');const n=merge(items);extra=bank.filter(q=>!base.some(b=>key(b)===key(q)));let msg=`新增 ${n} 题，现有 ${bank.length} 题。`;try{localStorage.setItem('histology-extra-v1',JSON.stringify(extra))}catch(e){msg+=' 浏览器无法保存，请导出完整题库。'}$('status').textContent=msg;stats()}catch(err){$('status').textContent='导入失败：'+err.message}e.target.value=''};$('export').onclick=()=>{const u=URL.createObjectURL(new Blob([JSON.stringify(bank,null,2)],{type:'application/json'}));const a=document.createElement('a');a.href=u;a.download='histology_questions.json';a.click();setTimeout(()=>URL.revokeObjectURL(u),1000)};stats();</script></html>
