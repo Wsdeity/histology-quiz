@@ -13,7 +13,11 @@
 #cards details{margin:12px 0 0}
 #cards summary{color:#106958;font-weight:600}
 #cards .ans{white-space:pre-wrap;background:#ecf7f2;padding:12px;border-radius:10px;margin:8px 0}
-#soloText{white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.95;background:#ecf7f2;padding:16px;border-radius:12px;margin:10px 0 18px}#solo strong{color:#106958}#hint{white-space:pre-line}#scope select{max-width:100%}.choiceNotes{border-top:1px solid #c8dbd5;margin-top:14px;padding-top:12px;white-space:normal;line-height:1.75;color:#23374b}.choiceNotes strong{display:block;color:#116453;margin:4px 0}.choiceNotes div+div{margin-top:4px}.wrongChoice,.missChoice{font-weight:650;color:#a63321}.missChoice{color:#815100}</style><main><header><h1>组织学与胚胎学</h1><span id="chap" class="muted"></span></header>
+#soloText{white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.95;background:#ecf7f2;padding:16px;border-radius:12px;margin:10px 0 18px}#solo strong{color:#106958}#hint{white-space:pre-line}#scope select{max-width:100%}.choiceNotes{border-top:1px solid #c8dbd5;margin-top:14px;padding-top:12px;white-space:normal;line-height:1.75;color:#23374b}.choiceNotes strong{display:block;color:#116453;margin:4px 0}.choiceNotes div+div{margin-top:4px}.wrongChoice,.missChoice{font-weight:650;color:#a63321}.missChoice{color:#815100}
+dialog#past{box-sizing:border-box;width:min(92vw,680px);max-height:88dvh;border:0;border-radius:16px;padding:18px;color:#182c4c;overflow:auto;overscroll-behavior:contain}
+#past::backdrop{background:#0d213b88}#pastText{overflow-wrap:anywhere;white-space:pre-wrap;line-height:1.8}#pastText h3{font-size:18px;line-height:1.6}#pastText img{max-height:40vh}#pastText p{background:#eff6f5;border-radius:10px;padding:12px}
+#pastNav,.studyActions{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}#pastNav{position:sticky;bottom:-18px;background:white;padding:10px 0}#pastNav button,.prevBtn,.studyActions button{width:auto;padding:9px 13px;font-size:15px;margin:0}#pastNav button:disabled,.prevBtn:disabled{opacity:.42}#pastNav button:last-child{margin-left:auto}#pastNav[hidden],.studyActions[hidden],#peek[hidden],#next[hidden],#submit[hidden]{display:none!important}
+</style><main><header><h1>组织学与胚胎学</h1><span id="chap" class="muted"></span></header>
 <section id="home"><h2>选择练习模式</h2><div class="grid">
 <button class="mode" id="words"><i aria-hidden="true">Aa</i><strong>刷单词</strong><small id="wc"></small></button>
 <button class="mode" id="quiz"><i aria-hidden="true">✓</i><strong>刷题</strong><small id="qc"></small></button><button class="mode" id="imageQuiz" onclick="location.href='recognition.html'"><i aria-hidden="true">图</i><strong>识图</strong><small>组织切片 · 单项选择</small></button></div>
@@ -25,13 +29,13 @@
 <div style="margin-top:12px"><label for="kind" class="muted">选择题型</label><select id="kind"></select></div>
 <p class="muted" id="hint"></p><div class="row"><button id="readQ">先背后答</button><button id="directQ" class="secondary">直接答题</button></div></div></section>
 <section id="review" hidden><div class="bar"><button class="secondary" id="changeQ">切换章节</button><button class="secondary" id="maskQ">隐藏填空答案</button></div><h2 id="reviewTitle"></h2><div id="cards"></div><div class="row"><button id="goQ">背好了，开始练习</button></div></section>
-<section id="complete" class="card" hidden><h2 id="resultTitle"></h2><p id="resultBody"></p><div class="row"><button id="againQ">再刷一轮</button><button id="switchQ" class="secondary">切换章节</button></div></section>
+<section id="complete" class="card" hidden><h2 id="resultTitle"></h2><p id="resultBody"></p><div class="row"><button id="endPast" class="secondary prevBtn" disabled>上一题</button><button id="againQ">再刷一轮</button><button id="switchQ" class="secondary">切换章节</button></div></section>
 <section id="wordMenu" hidden>
 <div class="bar"><button id="returnHome" class="secondary">返回首页</button><span class="muted">英译汉</span></div>
 <h2>选择单词模式</h2><div class="card" style="margin-bottom:16px;padding:16px"><label for="wordChapter" class="muted">选择背诵范围</label><select id="wordChapter"></select></div><div class="grid">
 <button class="mode" id="studyWords"><i aria-hidden="true">10</i><strong>先背后刷</strong><small>每组 10 词，背完后打乱测验</small></button>
 <button class="mode" id="randomWords"><i aria-hidden="true">Aa</i><strong>直接随机刷</strong><small>从所选范围随机抽词，直接答题</small></button>
-</div></section><div id="practice" hidden><div class="bar"><button id="back" class="secondary">切换模式</button><span class="muted" id="stats"></span></div><section id="study" class="card" hidden><div class="bar"><h2 id="heading"></h2><button id="toggle" class="secondary">隐藏中文</button></div><div id="list"></div><div class="row"><button id="begin">开始测验</button><button id="redo" class="secondary">重测错词</button><button id="more">下一组</button></div></section><section class="card" id="testing"><progress id="meter" hidden aria-label="测验进度"></progress><div id="tag"></div><h2 id="question" tabindex="-1"></h2><div id="solo" hidden><strong>参考答案</strong><div id="soloText"></div><button id="recall">背好了，隐藏答案并答这题</button></div><div id="work"><div id="inputs"></div><div class="row"><button id="submit">确认答案</button><button id="next" class="secondary" disabled>下一题</button></div><div id="feedback" hidden aria-live="polite"></div></div></section></div><details><summary>题库管理</summary><p class="muted">可导入新增 JSON 题库，自动合并并去重。英译汉自动归入单词库，其余归入习题库。新增题目保存在当前浏览器（若浏览器允许本地存储）。</p><input id="import" type="file" accept=".json,application/json"><button class="secondary" id="export">导出完整题库</button><p id="status" class="muted"></p></details></main><script>
+</div></section><div id="practice" hidden><div class="bar"><button id="back" class="secondary">切换模式</button><span class="muted" id="stats"></span></div><section id="study" class="card" hidden><div class="bar"><h2 id="heading"></h2><button id="toggle" class="secondary">隐藏中文</button></div><div id="list"></div><div class="row"><button id="wordPast" hidden class="secondary prevBtn" disabled>上一题</button><button id="begin">开始测验</button><button id="redo" class="secondary">重测错词</button><button id="more">下一组</button></div></section><section class="card" id="testing"><progress id="meter" hidden aria-label="测验进度"></progress><button class="secondary prevBtn" disabled>上一题</button><div id="tag"></div><h2 id="question" tabindex="-1"></h2><div id="solo" hidden><strong>参考答案</strong><div id="soloText"></div><div class="studyActions"><button id="recall">隐藏答案，答这题</button><button class="secondary" id="skip">下一题</button></div></div><div id="work"><div id="inputs"></div><div class="row"><button class="secondary" id="peek" hidden>查看答案</button><button id="submit">确认答案</button><button id="next" class="secondary" disabled>下一题</button></div><div id="feedback" hidden aria-live="polite"></div><div hidden id="afterLong" class="studyActions"><button id="retry">再答一次</button><button id="advance" class="secondary">下一题</button></div></div></section></div><details><summary>题库管理</summary><p class="muted">可导入新增 JSON 题库，自动合并并去重。英译汉自动归入单词库，其余归入习题库。新增题目保存在当前浏览器（若浏览器允许本地存储）。</p><input id="import" type="file" accept=".json,application/json"><button class="secondary" id="export">导出完整题库</button><p id="status" class="muted"></p></details></main><dialog id="past" aria-labelledby="pastTitle"><strong id="pastTitle"></strong><div id="pastText"></div><div id="pastNav"><button id="older" class="secondary">上一题</button><button id="newer" class="secondary">下一题</button><button id="resume">返回当前题</button></div></dialog><script>
 const base=[
  {
   "id": 1,
@@ -7024,7 +7028,7 @@ function stats(){
  const {done,correct,judged}=score[mode];
  $('stats').textContent=(mode===1?(choiceOnly?'全部章节 · 选择题':'全部题型随机刷'):(wordScope||'全部章节')+' · 单词随机刷')+' · 已答 '+done+(judged?' · 自动判对 '+correct+'/'+judged:'');
 }
-function start(m){
+function start(m){if(m)resetTrail();
  mode=m;$('wordMenu').hidden=true;$('home').hidden=true;$('practice').hidden=false;
  $('practice').classList.toggle('word',m!==1);
  $('next').textContent=m===1?'下一题':'下一个单词';
@@ -7073,7 +7077,7 @@ function hint(){
  $('readQ').hidden=!fill&&!single;
  $('readQ').textContent=fill&&single?'先背后答':fill?'背本章填空':'逐题背诵';
  $('directQ').className=fill||single?'secondary':'';
- $('hint').textContent=[qs.some(q=>q.options)&&'选择题提交后才显示答案。',fill&&'填空题可集中查看本章填空答案。',single&&'名词解释、简答和论述可逐题背诵，背完立即答原题。'].filter(Boolean).join('\n')
+ $('hint').textContent=[qs.some(q=>q.options)&&'选择题提交后才显示答案。',fill&&'填空题可集中查看本章填空答案。',single&&'名词解释、简答和论述可逐题背诵，看完可答原题或跳到下一题。'].filter(Boolean).join('\n')
 }
 $('chapter').onchange=fillKinds;$('kind').onchange=hint;
 function readChapter(){
@@ -7114,7 +7118,7 @@ function finishChapter(){
  mode=null;$('practice').hidden=true;$('complete').hidden=false;
  $('resultTitle').textContent=deck[0].chapter+' · '+($('kind').value||'全章')+'练习完成';
  const {done,judged,correct}=chapterScore;
- $('resultBody').textContent='已答 '+done+' 题。'+(judged?'选择题答对 '+correct+' / '+judged+'。':'')+(done>judged?'其余 '+(done-judged)+' 题请对照答案自评。':'');
+ $('resultBody').textContent='已答 '+done+' 题。'+(deck.length>done?'仅看答案 '+(deck.length-done)+' 题。':'')+(judged?'选择题答对 '+correct+' / '+judged+'。':'')+(done>judged?'其余 '+(done-judged)+' 题请对照答案自评。':'');
  window.scrollTo(0,0)
 }
 $('quiz').onclick=$('switchQ').onclick=$('changeQ').onclick=qMenu;
@@ -7177,7 +7181,7 @@ function pick(items,m,exclude=[]){
  return entries.get(id)
 }
 let group=[],order=[],pos=0,missed=[],finished=false;
-function showList(done){
+function showList(done){$('wordPast').hidden=!done;
  if(!group.length){
   const words=[...new Map(wordPool().map(q=>[q.question.trim().toLowerCase(),q])).values()];
   group=[];for(let i=0;i<Math.min(10,words.length);i++)group.push(pick(words,0,group))
@@ -7199,7 +7203,7 @@ function showList(done){
  });stats();window.scrollTo(0,0)
 }
 $('toggle').onclick=()=>{$('toggle').textContent=$('list').classList.toggle('mask')?'显示中文':'隐藏中文'};
-function testWords(words){
+function testWords(words){resetTrail();
  finished=false;order=words.slice();pos=0;missed=[];
  for(let i=order.length-1;i>0;i--){const j=randomIndex(i+1);[order[i],order[j]]=[order[j],order[i]]}
  $('study').hidden=true;$('testing').hidden=false;draw()
@@ -7207,7 +7211,9 @@ function testWords(words){
 $('begin').onclick=()=>testWords(group);
 $('redo').onclick=()=>testWords(missed);
 $('more').onclick=()=>{group=[];showList(false)};
+let counted=false,priorAnswer='';
 function draw(){
+ counted=false;priorAnswer='';$('afterLong').hidden=true;$('submit').hidden=false;$('next').hidden=false;
  if(!mode){
   $('meter').hidden=false;$('meter').max=order.length;$('meter').value=pos;
   $('next').textContent=pos+1===order.length?'查看结果':'下一个单词'
@@ -7216,7 +7222,7 @@ function draw(){
  $('meter').hidden=false;$('meter').max=deck.length;$('meter').value=idx;
  $('next').textContent=idx+1===deck.length?'查看结果':'下一题'
  }
- current=mode===1&&deck?deck[idx]:mode?pick(mode===2?wordPool():mode===1&&choiceOnly?pool(1).filter(q=>q.options):pool(mode),mode):order[pos];setPreview(!!(mode===1&&deck&&guided&&longQ(current)));$("feedback").textContent="";locked=false;$('tag').textContent=current.chapter+' / '+current.type;$('question').textContent=current.question;$('inputs').replaceChildren();$('feedback').hidden=true;$('submit').disabled=false;$('next').disabled=true;if(current.options){current.options.forEach((v,i)=>{const l=document.createElement('label');l.className='opt';const inp=document.createElement('input');inp.type=current.type.includes('多选')?'checkbox':'radio';inp.name='answer';inp.value=String.fromCharCode(65+i);l.append(inp,document.createTextNode(inp.value+'. '+v));$('inputs').append(l)})}else{const t=document.createElement('textarea');t.id='written';t.setAttribute('aria-label',mode===1?'输入答案':'输入中文释义');t.placeholder=mode===1?'在这里输入答案…':'输入中文释义';if(mode!==1){t.rows=1;t.onkeydown=e=>{if(e.key==='Enter'&&!e.isComposing){e.preventDefault();$('submit').click()}}};$('inputs').append(t)}stats();$('question').focus({preventScroll:true});window.scrollTo(0,0)}const normalize=s=>s.normalize('NFKC').replace(/[\s、，,。；;：:]/g,'');const acceptedWords={"simple squamous epithelium":["单层鳞状上皮"],"pseudostratified ciliated columnar epithelium":["假复层柱状纤毛上皮"],"stratified squamous epithelium":["复层鳞状上皮"],"transitional epithelium":["移行上皮","尿路上皮"],"basement membrane":["基底膜"],"fibroblast":["纤维母细胞"],"hemoglobin":["血色素"],"neutrophil":["嗜中性粒细胞"],"isogenous group":["同源细胞组"],"osteoprogenitor cell":["骨原细胞","骨前体细胞"],"osteon":["哈弗斯系统","哈氏系统","哈弗系统"],"sarcolemma":["肌细胞膜"],"sarcoplasm":["肌细胞质"],"skeletal muscle":["骨骼肌组织"],"cardiac muscle":["心肌组织"],"smooth muscle":["平滑肌组织"],"neuroglial cell":["胶质细胞"],"neuron":["神经细胞"],"Nissl body":["尼氏小体","嗜染质","尼氏质","Nissl小体"],"Ranvier node":["郎飞氏结","兰氏结","郎飞节点"],"internode":["结间段"],"tunica intima":["血管内膜"],"tunica media":["血管中膜"],"tunica adventitia":["血管外膜"],"continuous capillary":["连续型毛细血管","连续性毛细血管"],"fenestrated capillary":["有孔型毛细血管","有窗毛细血管"],"sinusoid capillary":["血窦","窦状隙"],"myocardium":["心肌层","心肌"],"large artery":["弹性动脉"],"medium-sized artery":["肌性动脉"],"sinusoid":["窦状毛细血管","窦状隙"],"lymphoid nodule":["淋巴滤泡"],"paracortical zone":["副皮质","淋巴结副皮质区"],"spleen":["脾脏"],"splenic sinusoid":["脾窦"],"periarterial lymphatic sheath":["动脉周围淋巴套"],"lamina propria":["黏膜固有层"],"chief cell":["胃主细胞","胃酶细胞"],"parietal cell":["胃壁细胞","泌酸细胞"],"intestinal villus":["小肠绒毛"],"pancreas":["胰"],"centroacinar cell":["腺泡中心细胞"],"pancreas islet":["朗格汉斯岛","胰腺岛"],"hepatic sinusoid":["肝窦"],"portal area":["汇管区","肝门管区"],"blood-air barrier":["血气屏障"],"glomerulus":["肾小球","肾血管球"],"renal capsule":["鲍曼囊","肾小球囊"],"slit membrane":["滤过裂孔膜","裂隙膜"],"filtration barrier":["滤过屏障","滤过膜","肾小球滤过膜","肾小球滤过屏障","滤过膜（滤过屏障）"],"juxtaglomerular complex":["肾小球旁器","球旁器","近球复合体","肾小球旁复合体"],"juxtaglomerular cell":["近球细胞","肾小球旁细胞"]};
+ current=mode===1&&deck?deck[idx]:mode?pick(mode===2?wordPool():mode===1&&choiceOnly?pool(1).filter(q=>q.options):pool(mode),mode):order[pos];$('peek').hidden=!longQ(current);$('advance').textContent=$('skip').textContent=$('next').textContent;setPreview(!!(mode===1&&deck&&guided&&longQ(current)));$("feedback").textContent="";locked=false;$('tag').textContent=current.chapter+' / '+current.type;$('question').textContent=current.question;$('inputs').replaceChildren();$('feedback').hidden=true;$('submit').disabled=false;$('next').disabled=true;if(current.options){current.options.forEach((v,i)=>{const l=document.createElement('label');l.className='opt';const inp=document.createElement('input');inp.type=current.type.includes('多选')?'checkbox':'radio';inp.name='answer';inp.value=String.fromCharCode(65+i);l.append(inp,document.createTextNode(inp.value+'. '+v));$('inputs').append(l)})}else{const t=document.createElement('textarea');t.id='written';t.setAttribute('aria-label',mode===1?'输入答案':'输入中文释义');t.placeholder=mode===1?'在这里输入答案…':'输入中文释义';if(mode!==1){t.rows=1;t.onkeydown=e=>{if(e.key==='Enter'&&!e.isComposing){e.preventDefault();$('submit').click()}}};$('inputs').append(t)}stats();$('question').focus({preventScroll:true});window.scrollTo(0,0)}const normalize=s=>s.normalize('NFKC').replace(/[\s、，,。；;：:]/g,'');const acceptedWords={"simple squamous epithelium":["单层鳞状上皮"],"pseudostratified ciliated columnar epithelium":["假复层柱状纤毛上皮"],"stratified squamous epithelium":["复层鳞状上皮"],"transitional epithelium":["移行上皮","尿路上皮"],"basement membrane":["基底膜"],"fibroblast":["纤维母细胞"],"hemoglobin":["血色素"],"neutrophil":["嗜中性粒细胞"],"isogenous group":["同源细胞组"],"osteoprogenitor cell":["骨原细胞","骨前体细胞"],"osteon":["哈弗斯系统","哈氏系统","哈弗系统"],"sarcolemma":["肌细胞膜"],"sarcoplasm":["肌细胞质"],"skeletal muscle":["骨骼肌组织"],"cardiac muscle":["心肌组织"],"smooth muscle":["平滑肌组织"],"neuroglial cell":["胶质细胞"],"neuron":["神经细胞"],"Nissl body":["尼氏小体","嗜染质","尼氏质","Nissl小体"],"Ranvier node":["郎飞氏结","兰氏结","郎飞节点"],"internode":["结间段"],"tunica intima":["血管内膜"],"tunica media":["血管中膜"],"tunica adventitia":["血管外膜"],"continuous capillary":["连续型毛细血管","连续性毛细血管"],"fenestrated capillary":["有孔型毛细血管","有窗毛细血管"],"sinusoid capillary":["血窦","窦状隙"],"myocardium":["心肌层","心肌"],"large artery":["弹性动脉"],"medium-sized artery":["肌性动脉"],"sinusoid":["窦状毛细血管","窦状隙"],"lymphoid nodule":["淋巴滤泡"],"paracortical zone":["副皮质","淋巴结副皮质区"],"spleen":["脾脏"],"splenic sinusoid":["脾窦"],"periarterial lymphatic sheath":["动脉周围淋巴套"],"lamina propria":["黏膜固有层"],"chief cell":["胃主细胞","胃酶细胞"],"parietal cell":["胃壁细胞","泌酸细胞"],"intestinal villus":["小肠绒毛"],"pancreas":["胰"],"centroacinar cell":["腺泡中心细胞"],"pancreas islet":["朗格汉斯岛","胰腺岛"],"hepatic sinusoid":["肝窦"],"portal area":["汇管区","肝门管区"],"blood-air barrier":["血气屏障"],"glomerulus":["肾小球","肾血管球"],"renal capsule":["鲍曼囊","肾小球囊"],"slit membrane":["滤过裂孔膜","裂隙膜"],"filtration barrier":["滤过屏障","滤过膜","肾小球滤过膜","肾小球滤过屏障","滤过膜（滤过屏障）"],"juxtaglomerular complex":["肾小球旁器","球旁器","近球复合体","肾小球旁复合体"],"juxtaglomerular cell":["近球细胞","肾小球旁细胞"]};
 const wordKey=s=>normalize(s).toLowerCase().replace(/[－‐‑–—﹣-]/g,'').replace(/粘/g,'黏');
 function gradeAnswer(q,input){
  if(q.options)return normalize(input)===normalize(q.answer);
@@ -7237,4 +7243,32 @@ function explainChoice(q,picked){
  for(const part of choiceNotes[q.id].split(/(?<=。)(?=[A-E] )/))line('div',part);
  $('feedback').append(box);
 }
-$('submit').onclick=()=>{if(locked||!$('solo').hidden)return;const a=current.options?[...document.querySelectorAll('input[name=answer]:checked')].map(x=>x.value).join(''):$('written').value.trim();if(!a){$('feedback').textContent='请先输入或选择答案。';$('feedback').hidden=false;return}locked=true;const tally=mode===1&&deck?chapterScore:score[mode];if(mode===1&&deck)$('meter').value=idx+1;tally.done++;let result='请对照参考答案自行判断。';if(current.options||current.type==='英译汉'){tally.judged++;const ok=gradeAnswer(current,a);if(!mode){if(!ok)missed.push(current);$('meter').value=pos+1}if(ok)tally.correct++;result=ok?'回答正确！':'与参考答案不一致。'}let ans=current.answer;if(current.options)ans=[...ans].map(c=>c+'. '+current.options[c.charCodeAt(0)-65]).join('；');$('feedback').textContent=result+'\n\n你的答案：'+a+'\n\n参考答案：\n'+ans+(current.note?'\n\n注：'+current.note:'');explainChoice(current,a);$('feedback').hidden=false;$('submit').disabled=true;$('next').disabled=false;$('inputs').querySelectorAll('input,textarea').forEach(x=>x.disabled=true);stats()};$('next').onclick=()=>{if(mode===1&&deck&&++idx===deck.length)finishChapter();else if(!mode&&++pos===order.length)showList(true);else draw()};$('import').onchange=async e=>{try{const items=JSON.parse(await e.target.files[0].text());if(!Array.isArray(items)||!items.every(q=>q&&typeof q.chapter==='string'&&typeof q.type==='string'&&typeof q.question==='string'&&typeof q.answer==='string'&&(!q.options||(Array.isArray(q.options)&&q.options.every(x=>typeof x==='string')))))throw Error('格式不正确');const n=merge(items);extra=bank.filter(q=>!base.some(b=>key(b)===key(q)));let msg=`新增 ${n} 题，现有 ${bank.length} 题。`;try{localStorage.setItem('histology-extra-v1',JSON.stringify(extra))}catch(e){msg+=' 浏览器无法保存，请导出完整题库。'}$('status').textContent=msg;if(!$('scope').hidden)fillChapters();if(!$('wordMenu').hidden)fillWordChapters();stats()}catch(err){$('status').textContent='导入失败：'+err.message}e.target.value=''};$('export').onclick=()=>{const u=URL.createObjectURL(new Blob([JSON.stringify(bank,null,2)],{type:'application/json'}));const a=document.createElement('a');a.href=u;a.download='histology_questions.json';a.click();setTimeout(()=>URL.revokeObjectURL(u),1000)};stats();</script></html>
+$('submit').onclick=()=>{if(locked||!$('solo').hidden)return;const a=current.options?[...document.querySelectorAll('input[name=answer]:checked')].map(x=>x.value).join(''):$('written').value.trim();if(!a){$('feedback').textContent='请先输入或选择答案。';$('feedback').hidden=false;return}locked=true;const tally=mode===1&&deck?chapterScore:score[mode];if(mode===1&&deck)$('meter').value=idx+1;if(!counted)tally.done++;counted=true;let result='请对照参考答案自行判断。';if(current.options||current.type==='英译汉'){tally.judged++;const ok=gradeAnswer(current,a);if(!mode){if(!ok)missed.push(current);$('meter').value=pos+1}if(ok)tally.correct++;result=ok?'回答正确！':'与参考答案不一致。'}let ans=current.answer;if(current.options)ans=[...ans].map(c=>c+'. '+current.options[c.charCodeAt(0)-65]).join('；');$('feedback').textContent=result+'\n\n你的答案：'+a+'\n\n参考答案：\n'+ans+(current.note?'\n\n注：'+current.note:'');explainChoice(current,a);if(longQ(current)){priorAnswer=a;$('afterLong').hidden=false;$('peek').hidden=$('submit').hidden=$('next').hidden=true;}$('feedback').hidden=false;$('submit').disabled=true;$('next').disabled=false;$('inputs').querySelectorAll('input,textarea').forEach(x=>x.disabled=true);stats()};
+$('peek').onclick=()=>{if(longQ(current)&&!locked){$('recall').textContent=$('written').value?'隐藏答案，继续作答':'隐藏答案，答这题';setPreview(true);$('solo').scrollIntoView({block:'start'})}};
+$('retry').onclick=()=>{if(!longQ(current)||!locked)return;locked=false;$('written').value='';$('written').disabled=false;$('feedback').hidden=true;$('feedback').textContent='';$('afterLong').hidden=true;$('peek').hidden=$('submit').hidden=false;$('submit').disabled=false;$('next').disabled=true;$('question').scrollIntoView();$('written').focus({preventScroll:true})};
+$('skip').onclick=()=>{if(!$('solo').hidden)advanceQuestion()};
+$('advance').onclick=()=>{if(locked)advanceQuestion()};
+$('next').onclick=advanceQuestion;
+function advanceQuestion(){
+ const text=locked?$('feedback').innerText:(priorAnswer?'上次作答：'+priorAnswer:'仅看答案，未提交')+'\n\n参考答案：'+current.answer;
+ remember({tag:current.chapter+' · '+current.type,title:current.question,opts:current.options?.map((v,i)=>String.fromCharCode(65+i)+'. '+v),text});
+ $('recall').textContent='隐藏答案，答这题';
+ if(mode===1&&deck&&++idx===deck.length)finishChapter();else if(!mode&&++pos===order.length)showList(true);else draw()};$('import').onchange=async e=>{try{const items=JSON.parse(await e.target.files[0].text());if(!Array.isArray(items)||!items.every(q=>q&&typeof q.chapter==='string'&&typeof q.type==='string'&&typeof q.question==='string'&&typeof q.answer==='string'&&(!q.options||(Array.isArray(q.options)&&q.options.every(x=>typeof x==='string')))))throw Error('格式不正确');const n=merge(items);extra=bank.filter(q=>!base.some(b=>key(b)===key(q)));let msg=`新增 ${n} 题，现有 ${bank.length} 题。`;try{localStorage.setItem('histology-extra-v1',JSON.stringify(extra))}catch(e){msg+=' 浏览器无法保存，请导出完整题库。'}$('status').textContent=msg;if(!$('scope').hidden)fillChapters();if(!$('wordMenu').hidden)fillWordChapters();stats()}catch(err){$('status').textContent='导入失败：'+err.message}e.target.value=''};$('export').onclick=()=>{const u=URL.createObjectURL(new Blob([JSON.stringify(bank,null,2)],{type:'application/json'}));const a=document.createElement('a');a.href=u;a.download='histology_questions.json';a.click();setTimeout(()=>URL.revokeObjectURL(u),1000)};stats();
+let trail=[],pastAt=0;
+function syncPrev(){document.querySelectorAll('.prevBtn').forEach(b=>b.disabled=!trail.length)}
+function resetTrail(){trail=[];syncPrev()}
+function remember(item){trail.push(item);syncPrev()}
+function showPast(i){
+ const r=trail[i];if(!r)return;pastAt=i;
+ const box=$('pastText');box.replaceChildren();
+ const add=(tag,t)=>{let el=document.createElement(tag);el.textContent=t;box.append(el);return el};
+ $('pastTitle').textContent='回看 · '+(i+1)+' / '+trail.length+' · '+r.tag;
+ add('h3',r.title);if(r.image){const img=add('img','');img.alt='识图原图';img.src=r.image}
+ for(const v of r.opts||[])add('div',v);
+ add('p',r.text);
+ $('older').disabled=i===0;$('newer').disabled=i===trail.length-1;
+ if(!$('past').open)$('past').showModal();$('past').scrollTop=0
+}
+document.querySelectorAll('.prevBtn').forEach(b=>b.onclick=()=>{$('resume').textContent=b.id==='wordPast'||b.id==='endPast'?'返回结果':'返回当前题';showPast(trail.length-1)});
+$('older').onclick=()=>showPast(pastAt-1);$('newer').onclick=()=>showPast(pastAt+1);$('resume').onclick=()=>$('past').close();
+</script></html>
