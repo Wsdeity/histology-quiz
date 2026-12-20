@@ -7017,7 +7017,7 @@ const pool=m=>bank.filter(q=>(q.type==='英译汉')===(m!==1));
 let wordScope="";
 const wordPool=()=>pool(0).filter(q=>!wordScope||q.chapter===wordScope);
 function fillWordChapters(){const sel=$("wordChapter");sel.replaceChildren();sel.add(new Option("全部章节 · "+pool(0).length+" 词",""));for(const c of new Set(pool(0).map(q=>q.chapter)))sel.add(new Option(c+" · "+pool(0).filter(q=>q.chapter===c).length+" 词",c));sel.value=wordScope;}
-$("wordChapter").onchange=()=>{wordScope=$("wordChapter").value;group=[];order=[];missed=[];pos=0;finished=false;score[0]={done:0,correct:0,judged:0};score[2]={done:0,correct:0,judged:0};};
+$("wordChapter").onchange=()=>{wordScope=$("wordChapter").value;group=[];order=[];missed=[];pos=0;finished=false;batchTrail=[];score[0]={done:0,correct:0,judged:0};score[2]={done:0,correct:0,judged:0};};
 function stats(){
  $('chap').textContent=new Set(bank.map(q=>q.chapter)).size+' 个章节';
  $('wc').textContent='英译汉 · 共 '+pool(0).length+' 词';
@@ -7032,7 +7032,7 @@ function start(m){if(m)resetTrail();
  mode=m;$('wordMenu').hidden=true;$('home').hidden=true;$('practice').hidden=false;
  $('practice').classList.toggle('word',m!==1);
  $('next').textContent=m===1?'下一题':'下一个单词';
- if(!m){showList(finished);return}
+ if(!m){trail=finished?batchTrail.slice():[];syncPrev();showList(finished);return}
  $('study').hidden=true;$('testing').hidden=false;$('meter').hidden=true;draw()
 }
 function wordMenu(target){
@@ -7180,7 +7180,7 @@ function pick(items,m,exclude=[]){
  try{localStorage.setItem(storageKey,JSON.stringify({recent:histories[m],used}))}catch{}
  return entries.get(id)
 }
-let group=[],order=[],pos=0,missed=[],finished=false;
+let group=[],order=[],pos=0,missed=[],finished=false,batchTrail=[];
 function showList(done){$('wordPast').hidden=!done;
  if(!group.length){
   const words=[...new Map(wordPool().map(q=>[q.question.trim().toLowerCase(),q])).values()];
@@ -7203,14 +7203,14 @@ function showList(done){$('wordPast').hidden=!done;
  });stats();window.scrollTo(0,0)
 }
 $('toggle').onclick=()=>{$('toggle').textContent=$('list').classList.toggle('mask')?'显示中文':'隐藏中文'};
-function testWords(words){resetTrail();
+function testWords(words){batchTrail=[];resetTrail();
  finished=false;order=words.slice();pos=0;missed=[];
  for(let i=order.length-1;i>0;i--){const j=randomIndex(i+1);[order[i],order[j]]=[order[j],order[i]]}
  $('study').hidden=true;$('testing').hidden=false;draw()
 }
 $('begin').onclick=()=>testWords(group);
 $('redo').onclick=()=>testWords(missed);
-$('more').onclick=()=>{group=[];showList(false)};
+$('more').onclick=()=>{group=[];batchTrail=[];resetTrail();showList(false)};
 let counted=false,priorAnswer='';
 function draw(){
  counted=false;priorAnswer='';$('afterLong').hidden=true;$('submit').hidden=false;$('next').hidden=false;
@@ -7253,7 +7253,7 @@ function advanceQuestion(){
  const text=locked?$('feedback').innerText:(priorAnswer?'上次作答：'+priorAnswer:'仅看答案，未提交')+'\n\n参考答案：'+current.answer;
  remember({tag:current.chapter+' · '+current.type,title:current.question,opts:current.options?.map((v,i)=>String.fromCharCode(65+i)+'. '+v),text});
  $('recall').textContent='隐藏答案，答这题';
- if(mode===1&&deck&&++idx===deck.length)finishChapter();else if(!mode&&++pos===order.length)showList(true);else draw()};$('import').onchange=async e=>{try{const items=JSON.parse(await e.target.files[0].text());if(!Array.isArray(items)||!items.every(q=>q&&typeof q.chapter==='string'&&typeof q.type==='string'&&typeof q.question==='string'&&typeof q.answer==='string'&&(!q.options||(Array.isArray(q.options)&&q.options.every(x=>typeof x==='string')))))throw Error('格式不正确');const n=merge(items);extra=bank.filter(q=>!base.some(b=>key(b)===key(q)));let msg=`新增 ${n} 题，现有 ${bank.length} 题。`;try{localStorage.setItem('histology-extra-v1',JSON.stringify(extra))}catch(e){msg+=' 浏览器无法保存，请导出完整题库。'}$('status').textContent=msg;if(!$('scope').hidden)fillChapters();if(!$('wordMenu').hidden)fillWordChapters();stats()}catch(err){$('status').textContent='导入失败：'+err.message}e.target.value=''};$('export').onclick=()=>{const u=URL.createObjectURL(new Blob([JSON.stringify(bank,null,2)],{type:'application/json'}));const a=document.createElement('a');a.href=u;a.download='histology_questions.json';a.click();setTimeout(()=>URL.revokeObjectURL(u),1000)};stats();
+ if(mode===1&&deck&&++idx===deck.length)finishChapter();else if(!mode&&++pos===order.length){batchTrail=trail.slice();showList(true)}else draw()};$('import').onchange=async e=>{try{const items=JSON.parse(await e.target.files[0].text());if(!Array.isArray(items)||!items.every(q=>q&&typeof q.chapter==='string'&&typeof q.type==='string'&&typeof q.question==='string'&&typeof q.answer==='string'&&(!q.options||(Array.isArray(q.options)&&q.options.every(x=>typeof x==='string')))))throw Error('格式不正确');const n=merge(items);extra=bank.filter(q=>!base.some(b=>key(b)===key(q)));let msg=`新增 ${n} 题，现有 ${bank.length} 题。`;try{localStorage.setItem('histology-extra-v1',JSON.stringify(extra))}catch(e){msg+=' 浏览器无法保存，请导出完整题库。'}$('status').textContent=msg;if(!$('scope').hidden)fillChapters();if(!$('wordMenu').hidden)fillWordChapters();stats()}catch(err){$('status').textContent='导入失败：'+err.message}e.target.value=''};$('export').onclick=()=>{const u=URL.createObjectURL(new Blob([JSON.stringify(bank,null,2)],{type:'application/json'}));const a=document.createElement('a');a.href=u;a.download='histology_questions.json';a.click();setTimeout(()=>URL.revokeObjectURL(u),1000)};stats();
 let trail=[],pastAt=0;
 function syncPrev(){document.querySelectorAll('.prevBtn').forEach(b=>b.disabled=!trail.length)}
 function resetTrail(){trail=[];syncPrev()}
