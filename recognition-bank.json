@@ -1067,7 +1067,7 @@
  {
   "id": "slide-5_08_0",
   "chapter": "循环系统",
-  "question": "具有图中大量弹性膜的血管是什么？",
+  "question": "图示血管是哪一类？",
   "options": [
    "大动脉",
    "中动脉",
@@ -1337,7 +1337,7 @@
  {
   "id": "slide-9_18_4",
   "chapter": "呼吸系统",
-  "question": "图中薄壁气囊是什么？",
+  "question": "图示结构是什么？",
   "options": [
    "肺泡",
    "气管",
@@ -1352,7 +1352,7 @@
  {
   "id": "slide-10_11_0",
   "chapter": "泌尿系统",
-  "question": "图中央的圆形结构是什么？",
+  "question": "图中央是什么结构？",
   "options": [
    "肾小体",
    "集合管",
@@ -1367,7 +1367,7 @@
  {
   "id": "slide-10_13_0",
   "chapter": "泌尿系统",
-  "question": "图中由单层扁平上皮围成的肾小管是什么？",
+  "question": "图中主要显示哪一段肾小管？",
   "options": [
    "细段",
    "肾小体",
@@ -1382,7 +1382,7 @@
  {
   "id": "lab22-5",
   "chapter": "上皮组织",
-  "question": "右侧引线所指的游离面条纹结构？",
+  "question": "右侧引线所指是什么结构？",
   "image": "images/lab22-5.jpg",
   "options": [
    "纹状缘",
@@ -1397,7 +1397,7 @@
  {
   "id": "lab22-8",
   "chapter": "上皮组织",
-  "question": "图中标记A处的上皮？",
+  "question": "图中 A 处是哪类上皮？",
   "image": "images/lab22-8.jpg",
   "options": [
    "假复层纤毛柱状上皮",
@@ -1412,7 +1412,7 @@
  {
   "id": "lab22-10",
   "chapter": "上皮组织",
-  "question": "图中标记A所指的浅染细胞？",
+  "question": "图中 A 指的是什么？",
   "image": "images/lab22-10.jpg",
   "options": [
    "杯状细胞",
@@ -1427,7 +1427,7 @@
  {
   "id": "lab22-16",
   "chapter": "上皮组织",
-  "question": "图中标记C所在处的上皮类型？",
+  "question": "图中 C 处是哪类上皮？",
   "image": "images/lab22-16.jpg",
   "options": [
    "角化复层扁平上皮",
@@ -1442,7 +1442,7 @@
  {
   "id": "lab22-17",
   "chapter": "上皮组织",
-  "question": "右侧放大图中从基底向表层逐渐变扁的组织？",
+  "question": "右图显示哪种上皮？",
   "image": "images/lab22-17.jpg",
   "options": [
    "复层扁平上皮",
@@ -1457,7 +1457,7 @@
  {
   "id": "lab22-21",
   "chapter": "上皮组织",
-  "question": "两幅图中标记A所指的腺体组成部分？",
+  "question": "图中 A 指的是什么？",
   "image": "images/lab22-21.jpg",
   "options": [
    "导管",
@@ -1472,7 +1472,7 @@
  {
   "id": "lab22-42",
   "chapter": "上皮组织",
-  "question": "图中标记A处最表层的组织？",
+  "question": "图中 A 处是哪类上皮？",
   "image": "images/lab22-42.jpg",
   "options": [
    "角化复层扁平上皮",
@@ -1487,7 +1487,7 @@
  {
   "id": "lab22-46",
   "chapter": "上皮组织",
-  "question": "图中标记D所指的相邻多边形细胞之间的连接外观？",
+  "question": "图中 D 指的是什么？",
   "image": "images/lab22-46.jpg",
   "options": [
    "细胞间桥",
@@ -1502,7 +1502,7 @@
  {
   "id": "lab22-60",
   "chapter": "上皮组织",
-  "question": "图中标记B所示的腺体部分？",
+  "question": "图中 B 指的是什么？",
   "image": "images/lab22-60.jpg",
   "options": [
    "分泌部",
@@ -1517,7 +1517,7 @@
  {
   "id": "lab22-62",
   "chapter": "上皮组织",
-  "question": "图中标记B的表面多层细胞属于哪类上皮？",
+  "question": "图中 B 处是哪类上皮？",
   "image": "images/lab22-62.jpg",
   "options": [
    "非角化复层扁平上皮",
@@ -1532,7 +1532,7 @@
  {
   "id": "lab22-63",
   "chapter": "上皮组织",
-  "question": "图中标记B处薄薄的一层细胞属于哪类上皮？",
+  "question": "图中 B 处是哪类上皮？",
   "image": "images/lab22-63.jpg",
   "options": [
    "单层扁平上皮",
@@ -1547,7 +1547,7 @@
  {
   "id": "lab22-9",
   "chapter": "结缔组织",
-  "question": "图中标记C处纤维排列疏松的组织？",
+  "question": "图中 C 指的是什么？",
   "image": "images/lab22-9.jpg",
   "options": [
    "疏松结缔组织",
@@ -1562,7 +1562,7 @@
  {
   "id": "lab22-11",
   "chapter": "结缔组织",
-  "question": "图中标记A所指的粗而呈波浪状的成分？",
+  "question": "图中 A 指的是什么？",
   "image": "images/lab22-11.jpg",
   "options": [
    "胶原纤维",
@@ -1577,7 +1577,7 @@
  {
   "id": "lab22-48",
   "chapter": "结缔组织",
-  "question": "图中粗大纤维束纵横交错的组织？",
+  "question": "图示组织是什么？",
   "image": "images/lab22-48.jpg",
   "options": [
    "不规则致密结缔组织",
@@ -1592,7 +1592,7 @@
  {
   "id": "lab22-49",
   "chapter": "结缔组织",
-  "question": "图中标记A所示大片蜂窝样组织？",
+  "question": "图中 A 指的是什么？",
   "image": "images/lab22-49.jpg",
   "options": [
    "脂肪组织",
@@ -1607,7 +1607,7 @@
  {
   "id": "lab22-50",
   "chapter": "结缔组织",
-  "question": "图中标记A所指的空亮区在制片前主要含有？",
+  "question": "A 处制片前主要含有什么？",
   "image": "images/lab22-50.jpg",
   "options": [
    "脂滴",
@@ -1622,7 +1622,7 @@
  {
   "id": "lab22-12",
   "chapter": "软骨、骨",
-  "question": "图中标记B所指的软骨表面结缔组织膜？",
+  "question": "图中 B 指的是什么？",
   "image": "images/lab22-12.jpg",
   "options": [
    "软骨膜",
@@ -1637,7 +1637,7 @@
  {
   "id": "lab22-13",
   "chapter": "软骨、骨",
-  "question": "图中标记E所指的成群结构？",
+  "question": "图中 E 指的是什么？",
   "image": "images/lab22-13.jpg",
   "options": [
    "同源细胞群",
@@ -1652,7 +1652,7 @@
  {
   "id": "lab22-14",
   "chapter": "软骨、骨",
-  "question": "图中细胞位于陷窝内、基质均匀且看不清粗大纤维束的组织？",
+  "question": "图示组织是什么？",
   "image": "images/lab22-14.jpg",
   "options": [
    "透明软骨",
@@ -1667,7 +1667,7 @@
  {
   "id": "lab22-3",
   "chapter": "肌组织",
-  "question": "图中标记A处构成肠壁肌层的主要组织？",
+  "question": "图中 A 指的是什么？",
   "image": "images/lab22-3.jpg",
   "options": [
    "平滑肌",
@@ -1682,7 +1682,7 @@
  {
   "id": "lab22-6",
   "chapter": "肌组织",
-  "question": "左图纵切、右图横切所示的肌组织？",
+  "question": "图示组织是什么？",
   "image": "images/lab22-6.jpg",
   "options": [
    "平滑肌",
@@ -1697,7 +1697,7 @@
  {
   "id": "lab22-31",
   "chapter": "肌组织",
-  "question": "标记B所指的包绕一束肌纤维的膜？",
+  "question": "图中 B 指的是什么？",
   "image": "images/lab22-31.jpg",
   "options": [
    "肌束膜",
@@ -1712,7 +1712,7 @@
  {
   "id": "lab22-32",
   "chapter": "肌组织",
-  "question": "图中标记C所指、靠近骨骼肌纤维周边的结构？",
+  "question": "图中 C 指的是什么？",
   "image": "images/lab22-32.jpg",
   "options": [
    "肌细胞核",
@@ -1727,7 +1727,7 @@
  {
   "id": "lab22-33",
   "chapter": "肌组织",
-  "question": "图中粗长平行、无明显分支的肌纤维纵切面？",
+  "question": "图示组织是什么？",
   "image": "images/lab22-33.jpg",
   "options": [
    "骨骼肌",
@@ -1742,7 +1742,7 @@
  {
   "id": "lab22-34",
   "chapter": "肌组织",
-  "question": "图中标记B所指的明暗相间结构？",
+  "question": "图中 B 指的是什么？",
   "image": "images/lab22-34.jpg",
   "options": [
    "横纹",
@@ -1757,7 +1757,7 @@
  {
   "id": "lab22-56",
   "chapter": "肌组织",
-  "question": "标记A处与毛囊相连的小肌束属于哪类组织？",
+  "question": "图中 A 指的是什么？",
   "image": "images/lab22-56.jpg",
   "options": [
    "平滑肌",
@@ -1772,7 +1772,7 @@
  {
   "id": "lab22-81",
   "chapter": "肌组织",
-  "question": "图中标记A所指的心肌细胞间深染连接？",
+  "question": "图中 A 指的是什么？",
   "image": "images/lab22-81.jpg",
   "options": [
    "闰盘",
@@ -1787,7 +1787,7 @@
  {
   "id": "lab22-82",
   "chapter": "肌组织",
-  "question": "图中肌纤维横切时标记B处的核多位于细胞的什么位置？",
+  "question": "图中 B 通常位于细胞的什么位置？",
   "image": "images/lab22-82.jpg",
   "options": [
    "中央",
@@ -1802,7 +1802,7 @@
  {
   "id": "lab22-18",
   "chapter": "神经组织",
-  "question": "图中绿色框内、位于真皮乳头的感受器？",
+  "question": "绿框内是什么结构？",
   "image": "images/lab22-18.jpg",
   "options": [
    "触觉小体",
@@ -1817,7 +1817,7 @@
  {
   "id": "lab22-19",
   "chapter": "神经组织",
-  "question": "左图放大的洋葱样结构？",
+  "question": "左图显示的是什么结构？",
   "image": "images/lab22-19.jpg",
   "options": [
    "环层小体",
@@ -1832,7 +1832,7 @@
  {
   "id": "lab22-24",
   "chapter": "神经组织",
-  "question": "标记D指向灰质中体积很大、可见突起的细胞？",
+  "question": "图中 D 指的是什么？",
   "image": "images/lab22-24.jpg",
   "options": [
    "神经元",
@@ -1847,7 +1847,7 @@
  {
   "id": "lab22-25",
   "chapter": "神经组织",
-  "question": "图中标记C所示、横切呈环状的结构？",
+  "question": "图中 C 指的是什么？",
   "image": "images/lab22-25.jpg",
   "options": [
    "有髓神经纤维",
@@ -1862,7 +1862,7 @@
  {
   "id": "lab22-26",
   "chapter": "神经组织",
-  "question": "标记D的多个引线指向哪类细胞？",
+  "question": "图中 D 指的是什么？",
   "image": "images/lab22-26.jpg",
   "options": [
    "神经元",
@@ -1877,7 +1877,7 @@
  {
   "id": "lab22-27",
   "chapter": "神经组织",
-  "question": "按实验图标注，A、B、C依次代表哪三类胶质细胞？",
+  "question": "A、B、C 依次是什么细胞？",
   "image": "images/lab22-27.jpg",
   "options": [
    "星形、少突、小胶质细胞",
@@ -1892,7 +1892,7 @@
  {
   "id": "lab22-28",
   "chapter": "神经组织",
-  "question": "图中标记A处衬在中央管腔面的细胞？",
+  "question": "图中 A 指的是什么？",
   "image": "images/lab22-28.jpg",
   "options": [
    "室管膜细胞",
@@ -1907,7 +1907,7 @@
  {
   "id": "lab22-29",
   "chapter": "神经组织",
-  "question": "图中标记A所指的轴突周围环形结构？",
+  "question": "图中 A 指的是什么？",
   "image": "images/lab22-29.jpg",
   "options": [
    "髓鞘",
@@ -1922,7 +1922,7 @@
  {
   "id": "lab22-95",
   "chapter": "神经组织",
-  "question": "图中被结缔组织分隔的多个圆形或椭圆形大束？",
+  "question": "图中各大束状单位是什么？",
   "image": "images/lab22-95.jpg",
   "options": [
    "神经束",
@@ -1937,7 +1937,7 @@
  {
   "id": "lab22-96",
   "chapter": "神经组织",
-  "question": "标记C所指的包绕一束神经纤维的结构？",
+  "question": "图中 C 指的是什么？",
   "image": "images/lab22-96.jpg",
   "options": [
    "神经束膜",
@@ -1952,7 +1952,7 @@
  {
   "id": "lab22-97",
   "chapter": "神经组织",
-  "question": "图中上下两侧标记所示、包裹整条神经的结缔组织？",
+  "question": "上下两处标记指的是什么结构？",
   "image": "images/lab22-97.jpg",
   "options": [
    "神经外膜",
@@ -1967,7 +1967,7 @@
  {
   "id": "lab22-98",
   "chapter": "神经组织",
-  "question": "图中标记F所指的髓鞘节段间狭窄处？",
+  "question": "图中 F 指的是什么？",
   "image": "images/lab22-98.jpg",
   "options": [
    "郎飞结",
@@ -1982,7 +1982,7 @@
  {
   "id": "lab22-36",
   "chapter": "血液",
-  "question": "低倍血涂片中标记B所示数量最多的细胞？",
+  "question": "图中 B 指的是什么？",
   "image": "images/lab22-36.jpg",
   "options": [
    "红细胞",
@@ -1997,7 +1997,7 @@
  {
   "id": "lab22-37",
   "chapter": "血液",
-  "question": "标记C附近成小团的紫色小体？",
+  "question": "图中 C 指的是什么？",
   "image": "images/lab22-37.jpg",
   "options": [
    "血小板",
@@ -2012,7 +2012,7 @@
  {
   "id": "lab22-38",
   "chapter": "血液",
-  "question": "图中多幅血涂片反复展示的分叶核白细胞？",
+  "question": "图示白细胞是哪一种？",
   "image": "images/lab22-38.jpg",
   "options": [
    "中性粒细胞",
@@ -2027,7 +2027,7 @@
  {
   "id": "lab22-39",
   "chapter": "血液",
-  "question": "比较两组白细胞，A组与B组依次是？",
+  "question": "A、B 两组依次是什么细胞？",
   "image": "images/lab22-39.jpg",
   "options": [
    "淋巴细胞和单核细胞",
@@ -2042,7 +2042,7 @@
  {
   "id": "lab22-70",
   "chapter": "循环系统",
-  "question": "图中管腔侧深染、波浪状的弹性结构？",
+  "question": "图中左侧紧邻管腔的深色线是什么结构？",
   "image": "images/lab22-70.jpg",
   "options": [
    "内弹性膜",
@@ -2057,7 +2057,7 @@
  {
   "id": "lab22-71",
   "chapter": "循环系统",
-  "question": "管腔较圆、标记B所在层较厚的血管？",
+  "question": "图示血管是哪一类？",
   "image": "images/lab22-71.jpg",
   "options": [
    "中动脉",
@@ -2072,7 +2072,7 @@
  {
   "id": "lab22-72",
   "chapter": "循环系统",
-  "question": "图中标记D所示、位于中膜与外膜交界处的结构？",
+  "question": "图中 D 指的是什么？",
   "image": "images/lab22-72.jpg",
   "options": [
    "外弹性膜",
@@ -2087,7 +2087,7 @@
  {
   "id": "lab22-73",
   "chapter": "循环系统",
-  "question": "标记B处向不规则管腔内突出的薄片状结构？",
+  "question": "图中 B 指的是什么？",
   "image": "images/lab22-73.jpg",
   "options": [
    "静脉瓣",
@@ -2102,7 +2102,7 @@
  {
   "id": "lab22-74",
   "chapter": "循环系统",
-  "question": "图中标记A处直接衬在静脉管腔表面的细胞？",
+  "question": "图中 A 指的是什么？",
   "image": "images/lab22-74.jpg",
   "options": [
    "内皮细胞",
@@ -2117,7 +2117,7 @@
  {
   "id": "lab22-76",
   "chapter": "循环系统",
-  "question": "图中标记D所指、占心壁大部分的结构？",
+  "question": "图中 D 指的是什么？",
   "image": "images/lab22-76.jpg",
   "options": [
    "心肌膜",
@@ -2132,7 +2132,7 @@
  {
   "id": "lab22-77",
   "chapter": "循环系统",
-  "question": "图中右侧括号E所包括的整层结构？",
+  "question": "图中 E 指的是什么？",
   "image": "images/lab22-77.jpg",
   "options": [
    "心内膜",
@@ -2147,7 +2147,7 @@
  {
   "id": "lab22-79",
   "chapter": "循环系统",
-  "question": "图中A处心内膜下较粗大、浅染的纤维？",
+  "question": "图中 A 指的是什么？",
   "image": "images/lab22-79.jpg",
   "options": [
    "蒲肯野纤维",
@@ -2162,7 +2162,7 @@
  {
   "id": "lab22-80",
   "chapter": "循环系统",
-  "question": "图中标记A的浅染束细胞主要位于哪一层？",
+  "question": "A 所指的细胞位于哪一层？",
   "image": "images/lab22-80.jpg",
   "options": [
    "心内膜下层",
@@ -2177,7 +2177,7 @@
  {
   "id": "lab22-83",
   "chapter": "循环系统",
-  "question": "图中标记C所指、管壁可见环行平滑肌的结构？",
+  "question": "图中 C 指的是什么？",
   "image": "images/lab22-83.jpg",
   "options": [
    "小动脉",
@@ -2192,7 +2192,7 @@
  {
   "id": "lab22-84",
   "chapter": "循环系统",
-  "question": "图中标记A所指心外膜表面的单层扁平上皮？",
+  "question": "图中 A 指的是什么？",
   "image": "images/lab22-84.jpg",
   "options": [
    "间皮",
@@ -2207,7 +2207,7 @@
  {
   "id": "lab22-86",
   "chapter": "免疫系统",
-  "question": "图中外周有较深皮质、内部有较浅髓质的器官？",
+  "question": "图示器官是什么？",
   "image": "images/lab22-86.jpg",
   "options": [
    "淋巴结",
@@ -2222,7 +2222,7 @@
  {
   "id": "lab22-87",
   "chapter": "免疫系统",
-  "question": "图中标记C所示血管等进出的凹陷区？",
+  "question": "图中 C 指的是什么？",
   "image": "images/lab22-87.jpg",
   "options": [
    "淋巴结门",
@@ -2237,7 +2237,7 @@
  {
   "id": "lab22-88",
   "chapter": "免疫系统",
-  "question": "标记B处位于浅层淋巴小结深面的弥散淋巴组织区？",
+  "question": "图中 B 指的是什么？",
   "image": "images/lab22-88.jpg",
   "options": [
    "副皮质区",
@@ -2252,7 +2252,7 @@
  {
   "id": "lab22-89",
   "chapter": "免疫系统",
-  "question": "图中标记E所指、位于淋巴小结内的浅染区域？",
+  "question": "图中 E 指的是什么？",
   "image": "images/lab22-89.jpg",
   "options": [
    "生发中心",
@@ -2267,7 +2267,7 @@
  {
   "id": "lab22-90",
   "chapter": "免疫系统",
-  "question": "黑箭头所指、紧贴淋巴结被膜内侧的浅色通道？",
+  "question": "黑箭头指的是什么结构？",
   "image": "images/lab22-90.jpg",
   "options": [
    "被膜下窦",
@@ -2282,7 +2282,7 @@
  {
   "id": "lab22-91",
   "chapter": "免疫系统",
-  "question": "标记C处沿伸入实质的结缔组织小梁走行的通道？",
+  "question": "图中 C 指的是什么？",
   "image": "images/lab22-91.jpg",
   "options": [
    "小梁周窦",
@@ -2297,7 +2297,7 @@
  {
   "id": "lab22-92",
   "chapter": "免疫系统",
-  "question": "淋巴结深部标记B处深染、条索状的结构？",
+  "question": "图中 B 指的是什么？",
   "image": "images/lab22-92.jpg",
   "options": [
    "髓索",
@@ -2312,7 +2312,7 @@
  {
   "id": "lab22-93",
   "chapter": "免疫系统",
-  "question": "标记C所示、淋巴结髓质内浅染且不规则的通道？",
+  "question": "图中 C 指的是什么？",
   "image": "images/lab22-93.jpg",
   "options": [
    "髓窦",
@@ -2327,7 +2327,7 @@
  {
   "id": "lab22-4",
   "chapter": "消化管",
-  "question": "图中大量指状突起由哪两部分共同形成？",
+  "question": "图中突起由哪两部分组成？",
   "image": "images/lab22-4.jpg",
   "options": [
    "上皮和固有层",
@@ -2342,7 +2342,7 @@
  {
   "id": "lab22-107",
   "chapter": "消化管",
-  "question": "图中黏膜腺体密集、未见绒毛的实验切片来自哪个器官？",
+  "question": "图示为消化管的哪一段？",
   "image": "images/lab22-107.jpg",
   "options": [
    "胃",
@@ -2357,7 +2357,7 @@
  {
   "id": "lab22-108",
   "chapter": "消化管",
-  "question": "标记A所指的胃黏膜表面向下凹陷形成的结构？",
+  "question": "图中 A 指的是什么？",
   "image": "images/lab22-108.jpg",
   "options": [
    "胃小凹",
@@ -2372,7 +2372,7 @@
  {
   "id": "lab22-109",
   "chapter": "消化管",
-  "question": "图中标记B所指、胞质粉红的较大细胞？",
+  "question": "图中 B 指的是什么？",
   "image": "images/lab22-109.jpg",
   "options": [
    "胃壁细胞",
@@ -2387,7 +2387,7 @@
  {
   "id": "lab22-111",
   "chapter": "消化管",
-  "question": "图中管壁内一侧可见成群淋巴小结，这张小肠切片最可能来自？",
+  "question": "图示为消化管的哪一段？",
   "image": "images/lab22-111.jpg",
   "options": [
    "回肠",
@@ -2402,7 +2402,7 @@
  {
   "id": "lab22-112",
   "chapter": "消化管",
-  "question": "图中向肠腔突出的指状结构？",
+  "question": "图中向腔面突出的结构是什么？",
   "image": "images/lab22-112.jpg",
   "options": [
    "小肠绒毛",
@@ -2417,7 +2417,7 @@
  {
   "id": "lab22-113",
   "chapter": "消化管",
-  "question": "标记C的引线指向哪种浅染细胞？",
+  "question": "图中 C 指的是什么？",
   "image": "images/lab22-113.jpg",
   "options": [
    "杯状细胞",
@@ -2432,7 +2432,7 @@
  {
   "id": "lab22-114",
   "chapter": "消化管",
-  "question": "图中绒毛中轴内、箭头所指的薄壁淋巴管？",
+  "question": "箭头指的是什么结构？",
   "image": "images/lab22-114.jpg",
   "options": [
    "中央乳糜管",
@@ -2447,7 +2447,7 @@
  {
   "id": "lab22-115",
   "chapter": "消化管",
-  "question": "图中小肠腺底部有粗大嗜酸性颗粒的细胞？",
+  "question": "图中下方含红色颗粒的是哪种细胞？",
   "image": "images/lab22-115.jpg",
   "options": [
    "帕内特细胞",
@@ -2462,7 +2462,7 @@
  {
   "id": "lab22-116",
   "chapter": "消化管",
-  "question": "图中肠壁内多个紧密相邻的淋巴小结提示哪一肠段？",
+  "question": "图示为消化管的哪一段？",
   "image": "images/lab22-116.jpg",
   "options": [
    "回肠",
@@ -2477,7 +2477,7 @@
  {
   "id": "lab22-118",
   "chapter": "消化腺",
-  "question": "左图中将一个个肝小叶分隔得更清楚的成分？",
+  "question": "左图中各单位之间的分隔由什么构成？",
   "image": "images/lab22-118.jpg",
   "options": [
    "小叶间结缔组织",
@@ -2492,7 +2492,7 @@
  {
   "id": "lab22-119",
   "chapter": "消化腺",
-  "question": "标记C所指、位于肝小叶中心的管道？",
+  "question": "图中 C 指的是什么？",
   "image": "images/lab22-119.jpg",
   "options": [
    "中央静脉",
@@ -2507,7 +2507,7 @@
  {
   "id": "lab22-120",
   "chapter": "消化腺",
-  "question": "图中肝板之间向中央静脉汇入的不规则管腔？",
+  "question": "图中 D 指的是什么？",
   "image": "images/lab22-120.jpg",
   "options": [
    "肝血窦",
@@ -2522,7 +2522,7 @@
  {
   "id": "lab22-121",
   "chapter": "消化腺",
-  "question": "图中门管区内带星号、管腔最大且管壁薄的结构？",
+  "question": "星号标记的是什么结构？",
   "image": "images/lab22-121.jpg",
   "options": [
    "小叶间静脉",
@@ -2537,7 +2537,7 @@
  {
   "id": "lab22-123",
   "chapter": "呼吸系统",
-  "question": "图中肺实质内大量薄壁小囊的主要功能？",
+  "question": "图中左下方区域的主要功能是什么？",
   "image": "images/lab22-123.jpg",
   "options": [
    "气体交换",
@@ -2552,7 +2552,7 @@
  {
   "id": "lab22-124",
   "chapter": "呼吸系统",
-  "question": "图中黏膜皱襞明显、缺少软骨和腺体且管壁未见肺泡开口的细小气道？",
+  "question": "图中央是什么结构？",
   "image": "images/lab22-124.jpg",
   "options": [
    "细支气管",
@@ -2567,7 +2567,7 @@
  {
   "id": "lab22-125",
   "chapter": "呼吸系统",
-  "question": "图中星形管腔是导气部的最后一段，应辨认为？",
+  "question": "图中央是什么结构？",
   "image": "images/lab22-125.jpg",
   "options": [
    "终末细支气管",
@@ -2582,7 +2582,7 @@
  {
   "id": "lab22-126",
   "chapter": "呼吸系统",
-  "question": "中央管道仍有成段完整管壁，但已出现少量肺泡开口，属于？",
+  "question": "图中央是什么结构？",
   "image": "images/lab22-126.jpg",
   "options": [
    "呼吸性细支气管",
@@ -2597,7 +2597,7 @@
  {
   "id": "lab22-127",
   "chapter": "呼吸系统",
-  "question": "图中狭长通道两旁有连续多个肺泡开口，属于？",
+  "question": "图中央是什么结构？",
   "image": "images/lab22-127.jpg",
   "options": [
    "肺泡管",
@@ -2612,7 +2612,7 @@
  {
   "id": "lab22-128",
   "chapter": "呼吸系统",
-  "question": "图中数个肺泡共同开口的小腔称为？",
+  "question": "图中央是什么结构？",
   "image": "images/lab22-128.jpg",
   "options": [
    "肺泡囊",
@@ -2627,7 +2627,7 @@
  {
   "id": "lab22-129",
   "chapter": "呼吸系统",
-  "question": "图中标记B所指、扁平且参与构成气血屏障的细胞？",
+  "question": "图中 B 指的是什么？",
   "image": "images/lab22-129.jpg",
   "options": [
    "Ⅰ型肺泡细胞",
@@ -2642,7 +2642,7 @@
  {
   "id": "lab22-130",
   "chapter": "呼吸系统",
-  "question": "图中相邻肺泡之间的薄层组织？",
+  "question": "图中相邻腔隙之间是什么结构？",
   "image": "images/lab22-130.jpg",
   "options": [
    "肺泡隔",
@@ -2657,7 +2657,7 @@
  {
   "id": "lab22-133",
   "chapter": "泌尿系统",
-  "question": "标记D指向皮质内的圆形结构，内含血管球，属于？",
+  "question": "图中 D 指的是什么？",
   "image": "images/lab22-133.jpg",
   "options": [
    "肾小体",
@@ -2672,7 +2672,7 @@
  {
   "id": "lab22-134",
   "chapter": "泌尿系统",
-  "question": "图中肾小体的两种极中，和近曲小管直接相连的是？",
+  "question": "右图下方空心箭头所示为哪一极？",
   "image": "images/lab22-134.jpg",
   "options": [
    "尿极",
@@ -2687,7 +2687,7 @@
  {
   "id": "lab22-135",
   "chapter": "泌尿系统",
-  "question": "图中黑色五角星所在、管腔边缘较模糊的肾小管？",
+  "question": "黑色五角星标记的是哪种管道？",
   "image": "images/lab22-135.jpg",
   "options": [
    "近曲小管",
@@ -2702,7 +2702,7 @@
  {
   "id": "lab22-136",
   "chapter": "泌尿系统",
-  "question": "黑色细箭头所指、靠近肾小体血管极的一排密集细胞？",
+  "question": "黑色细箭头指的是什么？",
   "image": "images/lab22-136.jpg",
   "options": [
    "致密斑",
